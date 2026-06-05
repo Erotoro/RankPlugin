@@ -1,0 +1,66 @@
+# ============================================================
+#  RankPlugin configuration
+#  Messages live in the lang/ folder (en.yml, ru.yml, ua.yml).
+# ============================================================
+
+# Language file to load from the lang/ folder (without extension): en, ru, ua, ...
+language: en
+
+database:
+  # "sqlite" (default, zero-setup) or "mysql"
+  type: sqlite
+
+  # --- SQLite ---
+  file: data.db
+
+  # --- MySQL (only used when type is "mysql") ---
+  host: localhost
+  port: 3306
+  database: rankplugin
+  username: user
+  password: pass
+
+  # Points a brand-new player starts with.
+  initial-points: 100
+
+points:
+  # "fixed"  -> always use add/subtract below.
+  # "elo"    -> scale the swing by the rating gap (killing stronger players gives more).
+  mode: fixed
+  add: 5             # [fixed] points the killer gains
+  subtract: 5        # [fixed] points the victim loses
+  # Upper bound for a player's score. -1 = unlimited.
+  max: -1
+  # If false, a score can never drop below 0.
+  allow-negative: false
+  elo:
+    # [elo] higher K = bigger swings per kill (classic chess value is 32).
+    k-factor: 32
+
+anti-farm:
+  # Prevents farming points by repeatedly killing the same victim / an alt account.
+  enabled: true
+  # No points are awarded for killing the same victim again within this many seconds.
+  cooldown-seconds: 60
+  # Also block points when killer and victim share the same IP address (alt farming).
+  check-same-ip: false
+
+killstreak:
+  # Reward players for consecutive kills without dying.
+  enabled: true
+  # Announce milestones to the whole server (false = tell only the killer).
+  broadcast: true
+  # streak length: bonus points awarded when that streak is reached.
+  rewards:
+    5: 10
+    10: 25
+    15: 50
+    20: 100
+
+save:
+  # Auto-save every N minutes so progress survives a server crash. 0 disables it.
+  interval-minutes: 5
+
+leaderboard:
+  # How many entries /rank top and the %ranksystem_top_*% placeholders expose.
+  size: 10

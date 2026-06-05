@@ -1,0 +1,44 @@
+# RankPlugin - Українська локалізація (формат MiniMessage)
+# Підтримка <red>, <#ff0000>, <gradient:...>, <bold>, hover/click тощо.
+# Над кожним рядком перелічені плейсхолдери. %prefix% замінюється на префікс нижче.
+prefix: "<dark_gray>[<aqua>Rank</aqua>]</dark_gray> "
+
+messages:
+  # %player% %score%
+  join: "%prefix%<green>З поверненням, <yellow>%player%</yellow>! Ваші очки: <yellow>%score%</yellow>."
+  # %killer% %points_add% %killer_score%
+  kill: "%prefix%<yellow>%killer%</yellow> <green>отримав <yellow>+%points_add%</yellow>! Усього: <yellow>%killer_score%</yellow>."
+  # %dead% %points_subtract% %dead_score%
+  death: "%prefix%<red>%dead%</red> <gray>втратив <yellow>-%points_subtract%</yellow>. Усього: <yellow>%dead_score%</yellow>."
+  # %player% %streak% %bonus%
+  killstreak: "%prefix%<gradient:#ffd700:#ff8c00>%player% — серія з %streak% вбивств!</gradient> <green>+%bonus% бонусу</green>."
+  # %score%
+  rank: "%prefix%<green>Ваші поточні очки: <yellow>%score%</yellow>."
+  # %player% %score%
+  rank_other: "%prefix%<green>Очки гравця <yellow>%player%</yellow>: <yellow>%score%</yellow>."
+
+  # Таблиця лідерів (/rank top)
+  top_header: "%prefix%<gold><bold>Топ гравців</bold></gold>"
+  # %position% %player% %score%
+  top_entry: "<gray>#%position% <yellow>%player%</yellow> <dark_gray>-</dark_gray> <aqua>%score%</aqua>"
+  top_empty: "%prefix%<gray>Поки немає гравців у рейтингу."
+
+  # Повідомлення адміністратору
+  # %player% %score%
+  score_set: "%prefix%<green>Очки гравця <yellow>%player%</yellow> встановлено на <yellow>%score%</yellow>."
+  # %player% %amount% %score%
+  score_add: "%prefix%<green>Гравцю <yellow>%player%</yellow> видано <yellow>+%amount%</yellow> очок (тепер <yellow>%score%</yellow>)."
+  score_take: "%prefix%<green>У гравця <yellow>%player%</yellow> знято <yellow>%amount%</yellow> очок (тепер <yellow>%score%</yellow>)."
+  reset_success: "%prefix%<green>Очки гравця <yellow>%player%</yellow> скинуто до <yellow>%initial%</yellow>."
+  reset_target: "%prefix%<yellow>Ваші очки були скинуті адміністратором до <yellow>%initial%</yellow>."
+
+  # Використання / помилки
+  usage_ranksystem: "%prefix%<yellow>Використання: <gray>/ranksystem reload | set | add | take [гравець] [кількість]</gray>"
+  usage_rank_admin: "%prefix%<yellow>Використання: <gray>/rank set|add|take [гравець] [кількість]</gray>"
+  reset_usage: "%prefix%<yellow>Використання: <gray>/reset [гравець]</gray>"
+  reload: "%prefix%<green>RankPlugin перезавантажено."
+  player_not_found: "%prefix%<red>Гравця не знайдено."
+  invalid_number: "%prefix%<red>'%input%' — не число."
+  players_only: "%prefix%<red>Цю команду може використовувати лише гравець."
+  no_permission: "%prefix%<red>У вас немає прав для використання цієї команди."
+  db_error: "%prefix%<red>Помилка бази даних. Зверніться до адміністратора."

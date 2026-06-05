@@ -1,0 +1,31 @@
+name: RankPlugin
+version: '${version}'
+main: org.rankplugin.rankplugin.RankPlugin
+api-version: '1.16'
+author: Erotoro
+description: "PvP kill-points / rank system with SQLite & MySQL storage, multi-language support and PlaceholderAPI."
+softdepend: [PlaceholderAPI]
+
+commands:
+  rank:
+    description: "Show your rank, the leaderboard, or another player's rank"
+    usage: "/rank [top|<player>]"
+  rankscore:
+    description: "Print only your raw point value (for scripts/holograms)"
+    usage: "/rankscore"
+  ranksystem:
+    description: "Admin management: reload, set, add, take points"
+    usage: "/ranksystem <reload|set|add|take> [player] [amount]"
+    permission: rankplugin.admin
+  reset:
+    description: "Reset a player's points to the initial value (works offline)"
+    usage: "/reset <player>"
+    permission: rankplugin.admin
+
+permissions:
+  rankplugin.admin:
+    description: "Full access to RankPlugin admin commands"
+    default: op
+  rankplugin.others:
+    description: "Allows viewing another player's rank via /rank <player>"
+    default: op

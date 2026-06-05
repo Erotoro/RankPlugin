@@ -1,0 +1,44 @@
+# RankPlugin - English locale (MiniMessage format)
+# Supports <red>, <#ff0000>, <gradient:...>, <bold>, hover/click, etc.
+# Placeholders are listed above each message. %prefix% is replaced with the prefix below.
+prefix: "<dark_gray>[<aqua>Rank</aqua>]</dark_gray> "
+
+messages:
+  # %player% %score%
+  join: "%prefix%<green>Welcome back, <yellow>%player%</yellow>! Your points: <yellow>%score%</yellow>."
+  # %killer% %points_add% %killer_score%
+  kill: "%prefix%<yellow>%killer%</yellow> <green>gained <yellow>+%points_add%</yellow>! Total: <yellow>%killer_score%</yellow>."
+  # %dead% %points_subtract% %dead_score%
+  death: "%prefix%<red>%dead%</red> <gray>lost <yellow>-%points_subtract%</yellow>. Total: <yellow>%dead_score%</yellow>."
+  # %player% %streak% %bonus%
+  killstreak: "%prefix%<gradient:#ffd700:#ff8c00>%player% is on a %streak% kill streak!</gradient> <green>+%bonus% bonus</green>."
+  # %score%
+  rank: "%prefix%<green>Your current points: <yellow>%score%</yellow>."
+  # %player% %score%
+  rank_other: "%prefix%<green>Points of <yellow>%player%</yellow>: <yellow>%score%</yellow>."
+
+  # Leaderboard (/rank top)
+  top_header: "%prefix%<gold><bold>Top players</bold></gold>"
+  # %position% %player% %score%
+  top_entry: "<gray>#%position% <yellow>%player%</yellow> <dark_gray>-</dark_gray> <aqua>%score%</aqua>"
+  top_empty: "%prefix%<gray>No players ranked yet."
+
+  # Admin feedback
+  # %player% %score%
+  score_set: "%prefix%<green>Set <yellow>%player%</yellow>'s points to <yellow>%score%</yellow>."
+  # %player% %amount% %score%
+  score_add: "%prefix%<green>Gave <yellow>%player%</yellow> <yellow>+%amount%</yellow> points (now <yellow>%score%</yellow>)."
+  score_take: "%prefix%<green>Took <yellow>%amount%</yellow> points from <yellow>%player%</yellow> (now <yellow>%score%</yellow>)."
+  reset_success: "%prefix%<green><yellow>%player%</yellow>'s points were reset to <yellow>%initial%</yellow>."
+  reset_target: "%prefix%<yellow>Your points were reset by an administrator to <yellow>%initial%</yellow>."
+
+  # Usage / errors
+  usage_ranksystem: "%prefix%<yellow>Usage: <gray>/ranksystem reload | set | add | take [player] [amount]</gray>"
+  usage_rank_admin: "%prefix%<yellow>Usage: <gray>/rank set|add|take [player] [amount]</gray>"
+  reset_usage: "%prefix%<yellow>Usage: <gray>/reset [player]</gray>"
+  reload: "%prefix%<green>RankPlugin reloaded."
+  player_not_found: "%prefix%<red>Player not found."
+  invalid_number: "%prefix%<red>'%input%' is not a valid number."
+  players_only: "%prefix%<red>This command can only be used by players."
+  no_permission: "%prefix%<red>You don't have permission to use this command."
+  db_error: "%prefix%<red>A database error occurred. Please contact an administrator."
