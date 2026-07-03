@@ -4,7 +4,7 @@ main: org.rankplugin.rankplugin.RankPlugin
 api-version: '1.16'
 author: Erotoro
 description: "PvP kill-points / rank system with SQLite & MySQL storage, multi-language support and PlaceholderAPI."
-softdepend: [PlaceholderAPI]
+softdepend: [PlaceholderAPI, Vault]
 
 commands:
   rank:

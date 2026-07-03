@@ -12,10 +12,15 @@ import org.rankplugin.rankplugin.command.RankScoreCommand;
 import org.rankplugin.rankplugin.command.RankSystemCommand;
 import org.rankplugin.rankplugin.command.ResetCommand;
 import org.rankplugin.rankplugin.config.Settings;
+import org.rankplugin.rankplugin.gui.LeaderboardGui;
+import org.rankplugin.rankplugin.gui.LeaderboardListener;
 import org.rankplugin.rankplugin.hook.RankExpansion;
+import org.rankplugin.rankplugin.hook.VaultHook;
 import org.rankplugin.rankplugin.lang.LanguageManager;
 import org.rankplugin.rankplugin.listener.PlayerListener;
+import org.rankplugin.rankplugin.service.RewardService;
 import org.rankplugin.rankplugin.service.ScoreService;
+import org.rankplugin.rankplugin.service.SeasonService;
 import org.rankplugin.rankplugin.storage.DatabaseManager;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -24,9 +29,10 @@ import java.sql.SQLException;
 
 public final class RankPlugin extends JavaPlugin {
 
-    // Supported Minecraft range, inclusive. Only drives a console warning — never blocks loading.
+    // Supported Minecraft range, inclusive, checked at major.minor granularity (patch releases in a
+    // minor line share the same plugin API). Only drives a console warning — never blocks loading.
     private static final String MIN_VERSION = "1.16";
-    private static final String MAX_VERSION = "26.1.2";
+    private static final String MAX_VERSION = "26.2";
     private static final int[] MIN_VERSION_PARTS = parseVersion(MIN_VERSION);
     private static final int[] MAX_VERSION_PARTS = parseVersion(MAX_VERSION);
 
@@ -34,6 +40,9 @@ public final class RankPlugin extends JavaPlugin {
     private LanguageManager lang;
     private DatabaseManager database;
     private ScoreService scores;
+    private RewardService rewards;
+    private SeasonService seasons;
+    private LeaderboardGui leaderboardGui;
     private BukkitTask autoSaveTask;
 
     @Override
@@ -60,14 +69,20 @@ public final class RankPlugin extends JavaPlugin {
         }
 
         scores = new ScoreService(this, database, settings, lang);
+        rewards = new RewardService(lang, setupVault(), Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null);
+        seasons = new SeasonService(this, database, scores, settings, lang, rewards);
+        seasons.load();
+        leaderboardGui = new LeaderboardGui(database, scores, settings);
 
         // Load anyone already online (e.g. after a /reload) without spamming join messages.
-        Bukkit.getOnlinePlayers().forEach(p -> scores.loadAsync(p, ignored -> { }));
+        Bukkit.getOnlinePlayers().forEach(p -> scores.loadAsync(p, (score, firstJoin) -> { }));
 
-        getServer().getPluginManager().registerEvents(new PlayerListener(scores, settings, lang), this);
+        getServer().getPluginManager().registerEvents(new PlayerListener(scores, settings, lang, rewards), this);
+        getServer().getPluginManager().registerEvents(new LeaderboardListener(leaderboardGui), this);
         registerCommands();
         registerPlaceholders();
         startAutoSave();
+        seasons.startAutoReset();
         scores.refreshLeaderboardAsync();
 
         getLogger().info("RankPlugin enabled.");
@@ -79,13 +94,12 @@ public final class RankPlugin extends JavaPlugin {
             autoSaveTask.cancel();
             autoSaveTask = null;
         }
+        if (seasons != null) {
+            seasons.stopAutoReset();
+        }
         if (database != null) {
             // Flush the live cache and close the connection; this awaits the background worker.
-            if (scores != null) {
-                database.shutdown(scores.snapshotScores(), scores.snapshotNames());
-            } else {
-                database.shutdown(java.util.Collections.emptyMap(), java.util.Collections.emptyMap());
-            }
+            database.shutdown(scores != null ? scores.snapshotAll() : java.util.Collections.emptyMap());
         }
         if (lang != null) {
             lang.close();
@@ -102,14 +116,30 @@ public final class RankPlugin extends JavaPlugin {
             autoSaveTask.cancel();
         }
         startAutoSave();
+        if (seasons != null) {
+            seasons.startAutoReset();
+        }
+    }
+
+    /** Resolve a Vault economy provider, or {@code null} when Vault/economy is not installed. */
+    @Nullable
+    private VaultHook setupVault() {
+        if (Bukkit.getPluginManager().getPlugin("Vault") == null) {
+            return null;
+        }
+        VaultHook hook = VaultHook.setup(this);
+        getLogger().info(hook != null
+                ? "Vault economy hooked; money rewards are available."
+                : "Vault found but no economy provider is registered; money rewards are disabled.");
+        return hook;
     }
 
     private void registerCommands() {
-        AdminActions actions = new AdminActions(scores, settings, lang, database);
-        RankCommand rank = new RankCommand(scores, settings, lang, database, actions);
+        AdminActions actions = new AdminActions(scores, settings, lang, database, rewards);
+        RankCommand rank = new RankCommand(scores, settings, lang, database, actions, leaderboardGui);
         bind("rank", rank, rank);
         bind("rankscore", new RankScoreCommand(scores, lang), null);
-        RankSystemCommand admin = new RankSystemCommand(lang, actions, this::reloadPlugin);
+        RankSystemCommand admin = new RankSystemCommand(lang, actions, seasons, this::reloadPlugin);
         bind("ranksystem", admin, admin);
         ResetCommand reset = new ResetCommand(lang, actions);
         bind("reset", reset, reset);
@@ -129,8 +159,8 @@ public final class RankPlugin extends JavaPlugin {
 
     private void registerPlaceholders() {
         if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null) {
-            new RankExpansion(this, scores).register();
-            getLogger().info("PlaceholderAPI hook registered (%ranksystem_score%, %ranksystem_top_*%).");
+            new RankExpansion(this, scores, settings, seasons).register();
+            getLogger().info("PlaceholderAPI hook registered (score, kills, deaths, kdr, streak, rank, top_*).");
         } else {
             getLogger().info("PlaceholderAPI not found; placeholders are disabled (plugin still works).");
         }
@@ -155,32 +185,34 @@ public final class RankPlugin extends JavaPlugin {
         if (current == null) {
             return false;
         }
-        return compareVersions(current, MIN_VERSION_PARTS) >= 0
-                && compareVersions(current, MAX_VERSION_PARTS) <= 0;
+        return compareMajorMinor(current, MIN_VERSION_PARTS) >= 0
+                && compareMajorMinor(current, MAX_VERSION_PARTS) <= 0;
     }
 
+    /**
+     * Parse the leading {@code major.minor} of a version string. The patch and any suffix are
+     * ignored, so dev-build strings such as {@code 26.2.build.40} still resolve to {@code 26.2}.
+     * Returns {@code null} when major or minor are missing or non-numeric.
+     */
     private static int[] parseVersion(@NotNull String version) {
         String[] parts = version.split("\\.");
         if (parts.length < 2) {
             return null;
         }
-        int[] out = new int[]{0, 0, 0};
         try {
-            for (int i = 0; i < 3 && i < parts.length; i++) {
-                out[i] = Integer.parseInt(parts[i].trim());
-            }
+            int major = Integer.parseInt(parts[0].trim());
+            int minor = Integer.parseInt(parts[1].trim());
+            return new int[]{major, minor};
         } catch (NumberFormatException e) {
             return null;
         }
-        return out;
     }
 
-    private static int compareVersions(@NotNull int[] a, @NotNull int[] b) {
-        for (int i = 0; i < 3; i++) {
-            if (a[i] != b[i]) {
-                return Integer.compare(a[i], b[i]);
-            }
+    /** Compare two parsed versions by major then minor only; patch differences are ignored. */
+    private static int compareMajorMinor(@NotNull int[] a, @NotNull int[] b) {
+        if (a[0] != b[0]) {
+            return Integer.compare(a[0], b[0]);
         }
-        return 0;
+        return Integer.compare(a[1], b[1]);
     }
 }

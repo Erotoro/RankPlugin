@@ -1,0 +1,66 @@
+# RankPlugin - 简体中文 (MiniMessage 格式)
+# 每条消息上方列出了可用的占位符。%prefix% 会被替换为下方的前缀。
+prefix: "<dark_gray>[<aqua>Rank</aqua>]</dark_gray> "
+
+messages:
+  # %player% %score%
+  join: "%prefix%<green>欢迎回来，<yellow>%player%</yellow>！你的积分：<yellow>%score%</yellow>。"
+  # 玩家首次进入时代替 'join' 显示。%player% %score%
+  join_first: "%prefix%<green>欢迎，<yellow>%player%</yellow>！你的初始积分：<yellow>%score%</yellow>。"
+  # %killer% %points_add% %killer_score%
+  kill: "%prefix%<yellow>%killer%</yellow> <green>获得了 <yellow>+%points_add%</yellow>！总计：<yellow>%killer_score%</yellow>。"
+  # %dead% %points_subtract% %dead_score%
+  death: "%prefix%<red>%dead%</red> <gray>失去了 <yellow>-%points_subtract%</yellow>。总计：<yellow>%dead_score%</yellow>。"
+  # %player% %streak% %bonus%
+  killstreak: "%prefix%<gradient:#ffd700:#ff8c00>%player% 达成了 %streak% 连杀！</gradient> <green>+%bonus% 奖励</green>。"
+  # %score%
+  rank: "%prefix%<green>你当前的积分：<yellow>%score%</yellow>。"
+  # %player% %score%
+  rank_other: "%prefix%<green><yellow>%player%</yellow> 的积分：<yellow>%score%</yellow>。"
+
+  # 当 ranks.enabled 为 true 时，代替 'rank'/'rank_other' 显示。
+  # %score% %rank% %rank_color% %next_rank% %progress% %progress_bar%
+  rank_ranked: "%prefix%<green>等级：%rank% <gray>(<yellow>%score%</yellow> 分)</gray> <dark_gray>|</dark_gray> %progress_bar% <yellow>%progress%%</yellow> <dark_gray>→</dark_gray> %next_rank%"
+  # %player% %score% %rank% %rank_color% %next_rank% %progress% %progress_bar%
+  rank_other_ranked: "%prefix%<green><yellow>%player%</yellow> <dark_gray>»</dark_gray> 等级：%rank% <gray>(<yellow>%score%</yellow> 分)</gray>"
+
+  # 战斗统计 (/rank stats [玩家])
+  # %kills% %deaths% %kdr% %streak% %max_streak%
+  stats_self: "%prefix%<gold>你的统计</gold> <dark_gray>»</dark_gray> <white>击杀：</white> <green>%kills%</green> <white>死亡：</white> <red>%deaths%</red> <white>KDR：</white> <yellow>%kdr%</yellow> <white>连杀：</white> <aqua>%streak%</aqua> <white>最佳：</white> <aqua>%max_streak%</aqua>"
+  # %player% %kills% %deaths% %kdr% %streak% %max_streak%
+  stats_other: "%prefix%<gold><yellow>%player%</yellow> 的统计</gold> <dark_gray>»</dark_gray> <white>击杀：</white> <green>%kills%</green> <white>死亡：</white> <red>%deaths%</red> <white>KDR：</white> <yellow>%kdr%</yellow> <white>最佳连杀：</white> <aqua>%max_streak%</aqua>"
+
+  # 排行榜 (/rank top)
+  top_header: "%prefix%<gold><bold>排行榜</bold></gold>"
+  # %position% %player% %score%
+  top_entry: "<gray>#%position% <yellow>%player%</yellow> <dark_gray>-</dark_gray> <aqua>%score%</aqua>"
+  top_empty: "%prefix%<gray>暂无玩家上榜。"
+
+  # 管理员反馈
+  # %player% %score%
+  score_set: "%prefix%<green>已将 <yellow>%player%</yellow> 的积分设为 <yellow>%score%</yellow>。"
+  # %player% %amount% %score%
+  score_add: "%prefix%<green>给予 <yellow>%player%</yellow> <yellow>+%amount%</yellow> 积分（现为 <yellow>%score%</yellow>）。"
+  score_take: "%prefix%<green>从 <yellow>%player%</yellow> 扣除 <yellow>%amount%</yellow> 积分（现为 <yellow>%score%</yellow>）。"
+  reset_success: "%prefix%<green><yellow>%player%</yellow> 的积分已重置为 <yellow>%initial%</yellow>。"
+  reset_target: "%prefix%<yellow>管理员已将你的积分重置为 <yellow>%initial%</yellow>。"
+
+  # 用法 / 错误
+  usage_ranksystem: "%prefix%<yellow>用法：<gray>/ranksystem reload | set | add | take [玩家] [数量]</gray>"
+  usage_rank_admin: "%prefix%<yellow>用法：<gray>/rank set|add|take [玩家] [数量]</gray>"
+  reset_usage: "%prefix%<yellow>用法：<gray>/reset [玩家]</gray>"
+  reload: "%prefix%<green>RankPlugin 已重载。"
+  player_not_found: "%prefix%<red>未找到玩家。"
+  invalid_number: "%prefix%<red>'%input%' 不是有效的数字。"
+  players_only: "%prefix%<red>该命令只能由玩家使用。"
+  no_permission: "%prefix%<red>你没有权限使用该命令。"
+  db_error: "%prefix%<red>发生数据库错误，请联系管理员。"
+
+  # 赛季管理 (/ranksystem season ...)
+  season_disabled: "%prefix%<red>赛季功能已在配置中禁用。"
+  # %season%
+  season_info: "%prefix%<green>当前赛季：<yellow>%season%</yellow>。"
+  season_reset_confirm: "%prefix%<yellow>这将归档并重置所有积分。请输入 <gray>/ranksystem season reset confirm</gray> 以确认。"
+  season_busy: "%prefix%<red>赛季重置正在进行中。"
+  # %season%
+  season_reset_done: "%prefix%<green>赛季重置完成 — 当前为第 <yellow>%season%</yellow> 赛季。"

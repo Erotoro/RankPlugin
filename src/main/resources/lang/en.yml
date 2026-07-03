@@ -6,6 +6,8 @@ prefix: "<dark_gray>[<aqua>Rank</aqua>]</dark_gray> "
 messages:
   # %player% %score%
   join: "%prefix%<green>Welcome back, <yellow>%player%</yellow>! Your points: <yellow>%score%</yellow>."
+  # Shown instead of 'join' the very first time a player connects. %player% %score%
+  join_first: "%prefix%<green>Welcome, <yellow>%player%</yellow>! You start with <yellow>%score%</yellow> points."
   # %killer% %points_add% %killer_score%
   kill: "%prefix%<yellow>%killer%</yellow> <green>gained <yellow>+%points_add%</yellow>! Total: <yellow>%killer_score%</yellow>."
   # %dead% %points_subtract% %dead_score%
@@ -16,6 +18,18 @@ messages:
   rank: "%prefix%<green>Your current points: <yellow>%score%</yellow>."
   # %player% %score%
   rank_other: "%prefix%<green>Points of <yellow>%player%</yellow>: <yellow>%score%</yellow>."
+
+  # Shown instead of 'rank'/'rank_other' when ranks.enabled is true.
+  # %score% %rank% %rank_color% %next_rank% %progress% %progress_bar%
+  rank_ranked: "%prefix%<green>Rank: %rank% <gray>(<yellow>%score%</yellow> pts)</gray> <dark_gray>|</dark_gray> %progress_bar% <yellow>%progress%%</yellow> <dark_gray>→</dark_gray> %next_rank%"
+  # %player% %score% %rank% %rank_color% %next_rank% %progress% %progress_bar%
+  rank_other_ranked: "%prefix%<green><yellow>%player%</yellow> <dark_gray>»</dark_gray> Rank: %rank% <gray>(<yellow>%score%</yellow> pts)</gray>"
+
+  # Combat stats (/rank stats [player])
+  # %kills% %deaths% %kdr% %streak% %max_streak%
+  stats_self: "%prefix%<gold>Your stats</gold> <dark_gray>»</dark_gray> <white>Kills:</white> <green>%kills%</green> <white>Deaths:</white> <red>%deaths%</red> <white>KDR:</white> <yellow>%kdr%</yellow> <white>Streak:</white> <aqua>%streak%</aqua> <white>Best:</white> <aqua>%max_streak%</aqua>"
+  # %player% %kills% %deaths% %kdr% %streak% %max_streak%
+  stats_other: "%prefix%<gold><yellow>%player%</yellow>'s stats</gold> <dark_gray>»</dark_gray> <white>Kills:</white> <green>%kills%</green> <white>Deaths:</white> <red>%deaths%</red> <white>KDR:</white> <yellow>%kdr%</yellow> <white>Best streak:</white> <aqua>%max_streak%</aqua>"
 
   # Leaderboard (/rank top)
   top_header: "%prefix%<gold><bold>Top players</bold></gold>"
@@ -42,3 +56,12 @@ messages:
   players_only: "%prefix%<red>This command can only be used by players."
   no_permission: "%prefix%<red>You don't have permission to use this command."
   db_error: "%prefix%<red>A database error occurred. Please contact an administrator."
+
+  # Season management (/ranksystem season ...)
+  season_disabled: "%prefix%<red>Seasons are disabled in the config."
+  # %season%
+  season_info: "%prefix%<green>Current season: <yellow>%season%</yellow>."
+  season_reset_confirm: "%prefix%<yellow>This will archive and reset ALL scores. Run <gray>/ranksystem season reset confirm</gray> to proceed."
+  season_busy: "%prefix%<red>A season reset is already in progress."
+  # %season%
+  season_reset_done: "%prefix%<green>Season reset complete — now on season <yellow>%season%</yellow>."

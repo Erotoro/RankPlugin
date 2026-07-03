@@ -1,66 +1,237 @@
-# ============================================================
-#  RankPlugin configuration
-#  Messages live in the lang/ folder (en.yml, ru.yml, ua.yml).
-# ============================================================
+# ╔══════════════════════════════════════════════════════════════════════════╗
+# ║                              RankPlugin                                     ║
+# ║             PvP kill-points, ranks, rewards, seasons & leaderboards        ║
+# ╠══════════════════════════════════════════════════════════════════════════╣
+# ║  Commands : /rank · /rank top · /rank stats · /rankscore · /ranksystem     ║
+# ║  Perms    : rankplugin.admin (manage) · rankplugin.others (view others)    ║
+# ║  Messages : all player text lives in the lang/ folder (one file per        ║
+# ║             language) — this file only holds settings.                     ║
+# ║  Colours  : MiniMessage format, e.g. <red>text</red>, <#ff8800>hex</...>,  ║
+# ║             <gradient:#ffd700:#ff8c00>fancy</gradient>, <bold>, <italic>   ║
+# ║  Tip      : run /ranksystem reload after editing to apply changes.         ║
+# ╚══════════════════════════════════════════════════════════════════════════╝
+#
+# Sections marked  [ OPTIONAL ]  are OFF by default — the plugin runs perfectly
+# without them. Turn one on only when you want that feature.
 
-# Language file to load from the lang/ folder (without extension): en, ru, ua, ...
+
+# ─────────────────────────────  GENERAL  ────────────────────────────────────
+
+# Language file to load from the lang/ folder (without the .yml extension).
+# Bundled: en, ru, ua, zh, ko, ja, cs, it, pl, fr, es, hi, id, ro, pt, pt_br, be
 language: en
 
+# Greet players when they join (the "join" / "join_first" messages).
+# true  = show the welcome message   |   false = stay silent on join
+join-message: true
+
+
+# ─────────────────────────────  STORAGE  ────────────────────────────────────
+# Where player points and stats are saved. SQLite works out of the box with no
+# setup. Use MySQL only if you share data across several servers.
 database:
-  # "sqlite" (default, zero-setup) or "mysql"
-  type: sqlite
+  type: sqlite            # "sqlite" (default, zero-setup) or "mysql"
 
-  # --- SQLite ---
-  file: data.db
+  # --- SQLite (used when type: sqlite) ---
+  file: data.db           # database file inside plugins/RankPlugin/
 
-  # --- MySQL (only used when type is "mysql") ---
+  # --- MySQL (used when type: mysql) ---
   host: localhost
   port: 3306
   database: rankplugin
   username: user
   password: pass
 
-  # Points a brand-new player starts with.
+  # Points every brand-new player starts with.
   initial-points: 100
 
+
+# ─────────────────────────────  SCORING  ────────────────────────────────────
+# How many points a kill is worth.
 points:
-  # "fixed"  -> always use add/subtract below.
-  # "elo"    -> scale the swing by the rating gap (killing stronger players gives more).
+  # fixed = always add/subtract the values below.
+  # elo   = scale by the skill gap — killing a stronger player is worth more,
+  #         killing a much weaker one is worth less (like a chess rating).
   mode: fixed
-  add: 5             # [fixed] points the killer gains
-  subtract: 5        # [fixed] points the victim loses
-  # Upper bound for a player's score. -1 = unlimited.
-  max: -1
-  # If false, a score can never drop below 0.
-  allow-negative: false
+
+  add: 5                  # [fixed] points the killer gains
+  subtract: 5             # [fixed] points the victim loses
+
+  max: -1                 # highest score a player can reach (-1 = unlimited)
+  allow-negative: false   # false = a score can never drop below 0
+
   elo:
-    # [elo] higher K = bigger swings per kill (classic chess value is 32).
-    k-factor: 32
+    k-factor: 32          # [elo] bigger number = larger swings per kill (chess uses 32)
 
+
+# ────────────────────────────  ANTI-FARM  ───────────────────────────────────
+# Stops players from farming points by repeatedly killing the same victim or an
+# alt account. A blocked kill gives no points and no stat/streak credit.
 anti-farm:
-  # Prevents farming points by repeatedly killing the same victim / an alt account.
   enabled: true
-  # No points are awarded for killing the same victim again within this many seconds.
-  cooldown-seconds: 60
-  # Also block points when killer and victim share the same IP address (alt farming).
-  check-same-ip: false
+  cooldown-seconds: 60    # no reward for killing the SAME victim again within this time
+  check-same-ip: false    # also block kills where killer and victim share an IP (alts)
 
+
+# ───────────────────────────  KILLSTREAKS  ──────────────────────────────────
+# Bonus points for consecutive kills without dying. Dying resets the streak.
 killstreak:
-  # Reward players for consecutive kills without dying.
   enabled: true
-  # Announce milestones to the whole server (false = tell only the killer).
-  broadcast: true
-  # streak length: bonus points awarded when that streak is reached.
+  broadcast: true         # true = announce streaks to everyone, false = tell only the killer
+  # Format is  <streak length>: <bonus points>
   rewards:
     5: 10
     10: 25
     15: 50
     20: 100
 
+
+# ──────────────────────────────  SAVING  ────────────────────────────────────
 save:
-  # Auto-save every N minutes so progress survives a server crash. 0 disables it.
+  # Auto-save everyone's data every N minutes so a crash never loses progress.
+  # 0 disables the timer (data is still saved on quit and on shutdown).
   interval-minutes: 5
 
+
+# ───────────────────────────  LEADERBOARD  ──────────────────────────────────
 leaderboard:
-  # How many entries /rank top and the %ranksystem_top_*% placeholders expose.
+  # How many entries the text "/rank top" and the %ranksystem_top_*% placeholders show.
   size: 10
+
+  # [ OPTIONAL ]  Fancy inventory leaderboard for "/rank top".
+  # When off, players get the plain text list above. The console always uses text.
+  gui:
+    enabled: false
+    # Window title. %board% = the label of the open tab (see "boards" below).
+    title: "<dark_gray>Leaderboard <gray>» %board%"
+    # The player head shown for each entry.
+    # Placeholders: %position% %player% %rank% %score% %kills% %deaths% %kdr% %streak%
+    entry-name: "<yellow>#%position% <white>%player%"
+    entry-lore:
+      - "<gray>Rank: %rank%"
+      - "<gray>Score: <aqua>%score%"
+      - "<gray>Kills: <green>%kills%  <gray>Deaths: <red>%deaths%"
+      - "<gray>KDR: <yellow>%kdr%  <gray>Best streak: <aqua>%streak%"
+    # Names of the sorting tabs along the bottom row.
+    boards:
+      score: "Score"
+      kills: "Kills"
+      deaths: "Deaths"
+      kdr: "KDR"
+      streak: "Streak"
+    previous-page: "<yellow>« Previous"
+    next-page: "<yellow>Next »"
+    your-position: "<gold>Your position: <yellow>#%position%"
+
+
+# ══════════════════════════  [ OPTIONAL ]  RANKS  ═══════════════════════════
+# Named ranks / leagues based on score (e.g. Bronze -> Champion).
+# While disabled, the plugin behaves exactly like plain points and every rank
+# placeholder (%ranksystem_rank%, ...) returns an empty value.
+ranks:
+  enabled: false
+
+  # Text used by %ranksystem_next_rank% (and in messages) once a player is at the top rank.
+  max-rank-text: "<gold>Max</gold>"
+
+  # The bar drawn by %ranksystem_progress_bar%.
+  progress-bar:
+    length: 10            # number of segments
+    symbol: "|"           # character for one segment
+    completed-color: "<green>"
+    remaining-color: "<dark_gray>"
+
+  # Each tier = a minimum score + a name. A player holds the HIGHEST tier they
+  # have reached. Order does not matter (tiers are sorted by min-score for you);
+  # add, rename or remove tiers freely — the ids (bronze, iron, ...) are just labels.
+  #   min-score -> score needed to reach this tier
+  #   display   -> the shown name (MiniMessage: colours, gradients, ...)
+  #   color     -> a plain colour tag exposed via %ranksystem_rank_color%
+  #   rewards   -> [OPTIONAL] granted once on first reaching the tier (needs rewards.enabled)
+  tiers:
+    bronze:
+      min-score: 0
+      display: "<gray>Bronze</gray>"
+      color: "<gray>"
+    iron:
+      min-score: 250
+      display: "<white>Iron</white>"
+      color: "<white>"
+    gold:
+      min-score: 1000
+      display: "<gradient:#ffd700:#ff8c00>Gold</gradient>"
+      color: "<gold>"
+      rewards:            # example rank-up reward (only fires when rewards.enabled: true)
+        money: 500
+        commands:
+          - "broadcast <yellow>%player% <green>reached <gold>Gold<green>!"
+        message: "<green>You reached %rank%<green>! <yellow>+500$"
+    diamond:
+      min-score: 3000
+      display: "<aqua>Diamond</aqua>"
+      color: "<aqua>"
+    champion:
+      min-score: 8000
+      display: "<gradient:#ff5555:#ff55ff>Champion</gradient>"
+      color: "<light_purple>"
+
+
+# ═════════════════════════  [ OPTIONAL ]  REWARDS  ══════════════════════════
+# Prizes for reaching a rank or hitting a kill milestone.
+#
+# Every reward can use any mix of:
+#   money    -> paid via Vault (needs Vault + an economy plugin; ignored otherwise)
+#   commands -> run from the console; %player% and PlaceholderAPI are replaced
+#   message  -> sent to the player (MiniMessage)
+#
+# Rank-up rewards are set per tier above (ranks.tiers.<id>.rewards).
+rewards:
+  enabled: false
+
+  # Fired once when a player's TOTAL kills hit the exact number on the left.
+  milestones:
+    50:
+      money: 250
+      commands:
+        - "broadcast <yellow>%player% <green>reached <yellow>50 kills<green>!"
+      message: "<green>Milestone: <yellow>50 kills<green> — <yellow>+250$"
+    100:
+      commands:
+        - "give %player% diamond 3"
+      message: "<green>100 kills! Enjoy your diamonds."
+
+  # Fired every N kills. Set count: 0 to turn the repeating reward off.
+  every:
+    count: 0
+    money: 100
+    commands: []
+    message: "<green>+100$ for <yellow>%kills% kills<green>!"
+
+
+# ═════════════════════════  [ OPTIONAL ]  SEASONS  ══════════════════════════
+# Run your leaderboard in seasons: archive the standings, reward the top players
+# and wipe scores for a fresh race. Old standings are kept in the database
+# (rank_season_archive table). Current season number: %ranksystem_season%.
+#
+# Reset by hand with:  /ranksystem season reset confirm
+season:
+  enabled: false
+  reset-stats: false      # true = also wipe kills/deaths/streaks (false = only scores)
+  auto-reset-days: 0      # start a new season automatically after this many days (0 = manual only)
+
+  # Announced to everyone on reset. %season% = the number. Leave empty to stay silent.
+  end-broadcast: "<gold>Season %season% has ended! Rewards handed out to the top players."
+  start-broadcast: "<gold>Season %season% has begun — climb the leaderboard!"
+
+  # Prizes for the final top players (by score). The number on the left is the place.
+  # Uses the same money / commands / message format as the rewards section above.
+  rewards:
+    1:
+      money: 5000
+      commands:
+        - "broadcast <yellow>%player% <gold>won season %season%!"
+      message: "<gold>You finished #%position% in season %season%! <yellow>+5000$"
+    2:
+      money: 2500
+    3:
+      money: 1000

@@ -4,17 +4,20 @@ plugins {
 }
 
 group = 'org.rankplugin'
-version = '1.2.0'
+version = '1.3.0'
 
 repositories {
     mavenCentral()
     maven { url 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/' }
     maven { url = 'https://repo.extendedclip.com/content/repositories/placeholderapi/' }
+    maven { url = 'https://jitpack.io' } // VaultAPI
 }
 
 dependencies {
     compileOnly 'org.spigotmc:spigot-api:1.16.5-R0.1-SNAPSHOT'
     compileOnly 'me.clip:placeholderapi:2.11.6'
+    // Optional economy bridge; only touched at runtime when Vault is installed.
+    compileOnly 'com.github.MilkBowl:VaultAPI:1.7'
 
     // Bundled JDBC drivers (shaded into the final jar so the plugin works on any server,
     // 1.16 -> latest, without relying on the server providing a driver).
@@ -31,6 +34,9 @@ dependencies {
         exclude group: 'net.md-5'   // bungeecord-chat is provided by the server
     }
     implementation 'net.kyori:adventure-text-minimessage:4.17.0'
+    // Legacy section serializer: renders MiniMessage into §-coded strings for inventory titles and
+    // item names/lore, which work on Spigot and Paper across 1.16 -> latest.
+    implementation 'net.kyori:adventure-text-serializer-legacy:4.17.0'
 
     // Tests
     testImplementation 'org.spigotmc:spigot-api:1.16.5-R0.1-SNAPSHOT' // YamlConfiguration, etc.

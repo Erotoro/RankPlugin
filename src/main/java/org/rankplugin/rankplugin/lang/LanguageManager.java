@@ -22,7 +22,11 @@ import java.nio.charset.StandardCharsets;
  */
 public final class LanguageManager {
 
-    private static final String[] BUNDLED_LOCALES = {"en", "ru", "ua"};
+    private static final String[] BUNDLED_LOCALES = {
+            "en", "ru", "ua",
+            "zh", "ko", "ja", "cs", "it", "pl", "fr", "es",
+            "hi", "id", "ro", "pt", "pt_br", "be"
+    };
     private static final MiniMessage MM = MiniMessage.miniMessage();
 
     private final JavaPlugin plugin;
@@ -87,6 +91,33 @@ public final class LanguageManager {
             return;
         }
         audiences.sender(target).sendMessage(component(key, pairs));
+    }
+
+    /**
+     * Send an arbitrary MiniMessage string (not a lang key) after resolving {@code %prefix%} and the
+     * given placeholder pairs. Blank results are skipped. Used for config-defined reward/season text.
+     */
+    public void sendRaw(@NotNull CommandSender target, @NotNull String rawMiniMessage, @NotNull String... pairs) {
+        String raw = rawMiniMessage.replace("%prefix%", prefix);
+        for (int i = 0; i + 1 < pairs.length; i += 2) {
+            raw = raw.replace(pairs[i], pairs[i + 1]);
+        }
+        if (raw.trim().isEmpty()) {
+            return;
+        }
+        audiences.sender(target).sendMessage(MM.deserialize(raw));
+    }
+
+    /** Broadcast an arbitrary MiniMessage string to everyone; blank results are skipped. */
+    public void broadcastRaw(@NotNull String rawMiniMessage, @NotNull String... pairs) {
+        String raw = rawMiniMessage.replace("%prefix%", prefix);
+        for (int i = 0; i + 1 < pairs.length; i += 2) {
+            raw = raw.replace(pairs[i], pairs[i + 1]);
+        }
+        if (raw.trim().isEmpty()) {
+            return;
+        }
+        audiences.all().sendMessage(MM.deserialize(raw));
     }
 
     /** Broadcast a message to every online player and the console. */

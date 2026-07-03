@@ -1,0 +1,66 @@
+# RankPlugin - 한국어 (MiniMessage 형식)
+# 각 메시지 위에 사용 가능한 자리표시자가 표시됩니다. %prefix%는 아래 접두사로 대체됩니다.
+prefix: "<dark_gray>[<aqua>Rank</aqua>]</dark_gray> "
+
+messages:
+  # %player% %score%
+  join: "%prefix%<green>다시 오신 것을 환영합니다, <yellow>%player%</yellow>님! 포인트: <yellow>%score%</yellow>."
+  # 플레이어가 처음 접속할 때 'join' 대신 표시됩니다. %player% %score%
+  join_first: "%prefix%<green>환영합니다, <yellow>%player%</yellow>님! 시작 포인트: <yellow>%score%</yellow>."
+  # %killer% %points_add% %killer_score%
+  kill: "%prefix%<yellow>%killer%</yellow><green>님이 <yellow>+%points_add%</yellow> 획득! 총합: <yellow>%killer_score%</yellow>."
+  # %dead% %points_subtract% %dead_score%
+  death: "%prefix%<red>%dead%</red><gray>님이 <yellow>-%points_subtract%</yellow> 잃음. 총합: <yellow>%dead_score%</yellow>."
+  # %player% %streak% %bonus%
+  killstreak: "%prefix%<gradient:#ffd700:#ff8c00>%player%님이 %streak%연속 처치 중!</gradient> <green>+%bonus% 보너스</green>."
+  # %score%
+  rank: "%prefix%<green>현재 포인트: <yellow>%score%</yellow>."
+  # %player% %score%
+  rank_other: "%prefix%<green><yellow>%player%</yellow>님의 포인트: <yellow>%score%</yellow>."
+
+  # ranks.enabled가 true일 때 'rank'/'rank_other' 대신 표시됩니다.
+  # %score% %rank% %rank_color% %next_rank% %progress% %progress_bar%
+  rank_ranked: "%prefix%<green>등급: %rank% <gray>(<yellow>%score%</yellow>점)</gray> <dark_gray>|</dark_gray> %progress_bar% <yellow>%progress%%</yellow> <dark_gray>→</dark_gray> %next_rank%"
+  # %player% %score% %rank% %rank_color% %next_rank% %progress% %progress_bar%
+  rank_other_ranked: "%prefix%<green><yellow>%player%</yellow> <dark_gray>»</dark_gray> 등급: %rank% <gray>(<yellow>%score%</yellow>점)</gray>"
+
+  # 전투 통계 (/rank stats [플레이어])
+  # %kills% %deaths% %kdr% %streak% %max_streak%
+  stats_self: "%prefix%<gold>내 통계</gold> <dark_gray>»</dark_gray> <white>처치:</white> <green>%kills%</green> <white>죽음:</white> <red>%deaths%</red> <white>KDR:</white> <yellow>%kdr%</yellow> <white>연속 처치:</white> <aqua>%streak%</aqua> <white>최고:</white> <aqua>%max_streak%</aqua>"
+  # %player% %kills% %deaths% %kdr% %streak% %max_streak%
+  stats_other: "%prefix%<gold><yellow>%player%</yellow>님의 통계</gold> <dark_gray>»</dark_gray> <white>처치:</white> <green>%kills%</green> <white>죽음:</white> <red>%deaths%</red> <white>KDR:</white> <yellow>%kdr%</yellow> <white>최고 연속 처치:</white> <aqua>%max_streak%</aqua>"
+
+  # 순위표 (/rank top)
+  top_header: "%prefix%<gold><bold>순위표</bold></gold>"
+  # %position% %player% %score%
+  top_entry: "<gray>#%position% <yellow>%player%</yellow> <dark_gray>-</dark_gray> <aqua>%score%</aqua>"
+  top_empty: "%prefix%<gray>아직 순위에 오른 플레이어가 없습니다."
+
+  # 관리자 피드백
+  # %player% %score%
+  score_set: "%prefix%<green><yellow>%player%</yellow>님의 포인트를 <yellow>%score%</yellow>(으)로 설정했습니다."
+  # %player% %amount% %score%
+  score_add: "%prefix%<green><yellow>%player%</yellow>님에게 <yellow>+%amount%</yellow> 포인트 지급 (현재 <yellow>%score%</yellow>)."
+  score_take: "%prefix%<green><yellow>%player%</yellow>님에게서 <yellow>%amount%</yellow> 포인트 차감 (현재 <yellow>%score%</yellow>)."
+  reset_success: "%prefix%<green><yellow>%player%</yellow>님의 포인트가 <yellow>%initial%</yellow>(으)로 초기화되었습니다."
+  reset_target: "%prefix%<yellow>관리자가 회원님의 포인트를 <yellow>%initial%</yellow>(으)로 초기화했습니다."
+
+  # 사용법 / 오류
+  usage_ranksystem: "%prefix%<yellow>사용법: <gray>/ranksystem reload | set | add | take [플레이어] [수량]</gray>"
+  usage_rank_admin: "%prefix%<yellow>사용법: <gray>/rank set|add|take [플레이어] [수량]</gray>"
+  reset_usage: "%prefix%<yellow>사용법: <gray>/reset [플레이어]</gray>"
+  reload: "%prefix%<green>RankPlugin이(가) 다시 로드되었습니다."
+  player_not_found: "%prefix%<red>플레이어를 찾을 수 없습니다."
+  invalid_number: "%prefix%<red>'%input%'은(는) 올바른 숫자가 아닙니다."
+  players_only: "%prefix%<red>이 명령어는 플레이어만 사용할 수 있습니다."
+  no_permission: "%prefix%<red>이 명령어를 사용할 권한이 없습니다."
+  db_error: "%prefix%<red>데이터베이스 오류가 발생했습니다. 관리자에게 문의하세요."
+
+  # 시즌 관리 (/ranksystem season ...)
+  season_disabled: "%prefix%<red>시즌 기능이 설정에서 비활성화되어 있습니다."
+  # %season%
+  season_info: "%prefix%<green>현재 시즌: <yellow>%season%</yellow>."
+  season_reset_confirm: "%prefix%<yellow>모든 점수를 보관하고 초기화합니다. 진행하려면 <gray>/ranksystem season reset confirm</gray> 을(를) 입력하세요."
+  season_busy: "%prefix%<red>시즌 초기화가 이미 진행 중입니다."
+  # %season%
+  season_reset_done: "%prefix%<green>시즌 초기화 완료 — 현재 시즌 <yellow>%season%</yellow>."

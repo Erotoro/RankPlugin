@@ -5,6 +5,7 @@ import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.rankplugin.rankplugin.lang.LanguageManager;
+import org.rankplugin.rankplugin.service.SeasonService;
 import org.rankplugin.rankplugin.storage.DatabaseManager;
 import org.jetbrains.annotations.NotNull;
 
@@ -12,18 +13,21 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/** {@code /ranksystem <reload|set|add|take> [player] [amount]} — admin management, works offline. */
+/** {@code /ranksystem <reload|set|add|take|season> ...} — admin management, works offline. */
 public final class RankSystemCommand implements CommandExecutor, TabCompleter {
 
-    private static final List<String> SUBCOMMANDS = Arrays.asList("reload", "set", "add", "take");
+    private static final List<String> SUBCOMMANDS = Arrays.asList("reload", "set", "add", "take", "season");
 
     private final LanguageManager lang;
     private final AdminActions actions;
+    private final SeasonService seasons;
     private final Runnable onReload;
 
-    public RankSystemCommand(@NotNull LanguageManager lang, @NotNull AdminActions actions, @NotNull Runnable onReload) {
+    public RankSystemCommand(@NotNull LanguageManager lang, @NotNull AdminActions actions,
+                             @NotNull SeasonService seasons, @NotNull Runnable onReload) {
         this.lang = lang;
         this.actions = actions;
+        this.seasons = seasons;
         this.onReload = onReload;
     }
 
@@ -37,6 +41,10 @@ public final class RankSystemCommand implements CommandExecutor, TabCompleter {
         if (args[0].equalsIgnoreCase("reload")) {
             onReload.run();
             lang.send(sender, "reload");
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("season")) {
+            handleSeason(sender, args);
             return true;
         }
 
@@ -56,6 +64,24 @@ public final class RankSystemCommand implements CommandExecutor, TabCompleter {
         return true;
     }
 
+    private void handleSeason(@NotNull CommandSender sender, @NotNull String[] args) {
+        if (!seasons.isEnabled()) {
+            lang.send(sender, "season_disabled");
+            return;
+        }
+        if (args.length >= 2 && args[1].equalsIgnoreCase("reset")) {
+            if (args.length >= 3 && args[2].equalsIgnoreCase("confirm")) {
+                if (!seasons.reset(sender)) {
+                    lang.send(sender, "season_busy");
+                }
+            } else {
+                lang.send(sender, "season_reset_confirm");
+            }
+            return;
+        }
+        lang.send(sender, "season_info", "%season%", String.valueOf(seasons.number()));
+    }
+
     @Override
     public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command,
                                       @NotNull String alias, @NotNull String[] args) {
@@ -64,6 +90,12 @@ public final class RankSystemCommand implements CommandExecutor, TabCompleter {
         }
         if (args.length == 2 && AdminActions.parseMode(args[0]) != null) {
             return TabUtil.players(args[1]);
+        }
+        if (args.length == 2 && args[0].equalsIgnoreCase("season")) {
+            return TabUtil.filter(Collections.singletonList("reset"), args[1]);
+        }
+        if (args.length == 3 && args[0].equalsIgnoreCase("season") && args[1].equalsIgnoreCase("reset")) {
+            return TabUtil.filter(Collections.singletonList("confirm"), args[2]);
         }
         return Collections.emptyList();
     }

@@ -1,0 +1,66 @@
+# RankPlugin - हिन्दी (MiniMessage प्रारूप)
+# प्रत्येक संदेश के ऊपर उपलब्ध प्लेसहोल्डर दिए गए हैं। %prefix% को नीचे दिए गए उपसर्ग से बदल दिया जाता है।
+prefix: "<dark_gray>[<aqua>Rank</aqua>]</dark_gray> "
+
+messages:
+  # %player% %score%
+  join: "%prefix%<green>वापसी पर स्वागत है, <yellow>%player%</yellow>! आपके अंक: <yellow>%score%</yellow>।"
+  # खिलाड़ी के पहली बार जुड़ने पर 'join' के बजाय दिखाया जाता है। %player% %score%
+  join_first: "%prefix%<green>स्वागत है, <yellow>%player%</yellow>! आप <yellow>%score%</yellow> अंकों से शुरू करते हैं।"
+  # %killer% %points_add% %killer_score%
+  kill: "%prefix%<yellow>%killer%</yellow> <green>ने <yellow>+%points_add%</yellow> प्राप्त किए! कुल: <yellow>%killer_score%</yellow>।"
+  # %dead% %points_subtract% %dead_score%
+  death: "%prefix%<red>%dead%</red> <gray>ने <yellow>-%points_subtract%</yellow> खोए। कुल: <yellow>%dead_score%</yellow>।"
+  # %player% %streak% %bonus%
+  killstreak: "%prefix%<gradient:#ffd700:#ff8c00>%player% की %streak% किल की लगातार श्रृंखला!</gradient> <green>+%bonus% बोनस</green>।"
+  # %score%
+  rank: "%prefix%<green>आपके वर्तमान अंक: <yellow>%score%</yellow>।"
+  # %player% %score%
+  rank_other: "%prefix%<green><yellow>%player%</yellow> के अंक: <yellow>%score%</yellow>।"
+
+  # ranks.enabled true होने पर 'rank'/'rank_other' के बजाय दिखाया जाता है।
+  # %score% %rank% %rank_color% %next_rank% %progress% %progress_bar%
+  rank_ranked: "%prefix%<green>रैंक: %rank% <gray>(<yellow>%score%</yellow> अंक)</gray> <dark_gray>|</dark_gray> %progress_bar% <yellow>%progress%%</yellow> <dark_gray>→</dark_gray> %next_rank%"
+  # %player% %score% %rank% %rank_color% %next_rank% %progress% %progress_bar%
+  rank_other_ranked: "%prefix%<green><yellow>%player%</yellow> <dark_gray>»</dark_gray> रैंक: %rank% <gray>(<yellow>%score%</yellow> अंक)</gray>"
+
+  # युद्ध आँकड़े (/rank stats [खिलाड़ी])
+  # %kills% %deaths% %kdr% %streak% %max_streak%
+  stats_self: "%prefix%<gold>आपके आँकड़े</gold> <dark_gray>»</dark_gray> <white>किल:</white> <green>%kills%</green> <white>मृत्यु:</white> <red>%deaths%</red> <white>KDR:</white> <yellow>%kdr%</yellow> <white>श्रृंखला:</white> <aqua>%streak%</aqua> <white>सर्वश्रेष्ठ:</white> <aqua>%max_streak%</aqua>"
+  # %player% %kills% %deaths% %kdr% %streak% %max_streak%
+  stats_other: "%prefix%<gold><yellow>%player%</yellow> के आँकड़े</gold> <dark_gray>»</dark_gray> <white>किल:</white> <green>%kills%</green> <white>मृत्यु:</white> <red>%deaths%</red> <white>KDR:</white> <yellow>%kdr%</yellow> <white>सर्वश्रेष्ठ श्रृंखला:</white> <aqua>%max_streak%</aqua>"
+
+  # लीडरबोर्ड (/rank top)
+  top_header: "%prefix%<gold><bold>शीर्ष खिलाड़ी</bold></gold>"
+  # %position% %player% %score%
+  top_entry: "<gray>#%position% <yellow>%player%</yellow> <dark_gray>-</dark_gray> <aqua>%score%</aqua>"
+  top_empty: "%prefix%<gray>अभी तक कोई खिलाड़ी रैंक में नहीं है।"
+
+  # प्रशासक प्रतिक्रिया
+  # %player% %score%
+  score_set: "%prefix%<green><yellow>%player%</yellow> के अंक <yellow>%score%</yellow> पर सेट किए गए।"
+  # %player% %amount% %score%
+  score_add: "%prefix%<green><yellow>%player%</yellow> को <yellow>+%amount%</yellow> अंक दिए गए (अब <yellow>%score%</yellow>)।"
+  score_take: "%prefix%<green><yellow>%player%</yellow> से <yellow>%amount%</yellow> अंक हटाए गए (अब <yellow>%score%</yellow>)।"
+  reset_success: "%prefix%<green><yellow>%player%</yellow> के अंक <yellow>%initial%</yellow> पर रीसेट किए गए।"
+  reset_target: "%prefix%<yellow>एक प्रशासक ने आपके अंक <yellow>%initial%</yellow> पर रीसेट कर दिए।"
+
+  # उपयोग / त्रुटियाँ
+  usage_ranksystem: "%prefix%<yellow>उपयोग: <gray>/ranksystem reload | set | add | take [खिलाड़ी] [मात्रा]</gray>"
+  usage_rank_admin: "%prefix%<yellow>उपयोग: <gray>/rank set|add|take [खिलाड़ी] [मात्रा]</gray>"
+  reset_usage: "%prefix%<yellow>उपयोग: <gray>/reset [खिलाड़ी]</gray>"
+  reload: "%prefix%<green>RankPlugin पुनः लोड किया गया।"
+  player_not_found: "%prefix%<red>खिलाड़ी नहीं मिला।"
+  invalid_number: "%prefix%<red>'%input%' एक मान्य संख्या नहीं है।"
+  players_only: "%prefix%<red>यह कमांड केवल खिलाड़ी ही उपयोग कर सकते हैं।"
+  no_permission: "%prefix%<red>आपके पास इस कमांड का उपयोग करने की अनुमति नहीं है।"
+  db_error: "%prefix%<red>डेटाबेस त्रुटि हुई। कृपया किसी प्रशासक से संपर्क करें।"
+
+  # सीज़न प्रबंधन (/ranksystem season ...)
+  season_disabled: "%prefix%<red>कॉन्फ़िग में सीज़न बंद हैं।"
+  # %season%
+  season_info: "%prefix%<green>वर्तमान सीज़न: <yellow>%season%</yellow>।"
+  season_reset_confirm: "%prefix%<yellow>इससे सभी अंक संग्रहित और रीसेट हो जाएंगे। जारी रखने के लिए <gray>/ranksystem season reset confirm</gray> टाइप करें।"
+  season_busy: "%prefix%<red>सीज़न रीसेट पहले से चल रहा है।"
+  # %season%
+  season_reset_done: "%prefix%<green>सीज़न रीसेट पूर्ण — अब सीज़न <yellow>%season%</yellow>।"

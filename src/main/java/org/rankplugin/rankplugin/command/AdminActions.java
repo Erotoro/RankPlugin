@@ -3,8 +3,10 @@ package org.rankplugin.rankplugin.command;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.rankplugin.rankplugin.config.Rank;
 import org.rankplugin.rankplugin.config.Settings;
 import org.rankplugin.rankplugin.lang.LanguageManager;
+import org.rankplugin.rankplugin.service.RewardService;
 import org.rankplugin.rankplugin.service.ScoreService;
 import org.rankplugin.rankplugin.storage.DatabaseManager;
 import org.jetbrains.annotations.NotNull;
@@ -22,13 +24,16 @@ public final class AdminActions {
     private final Settings settings;
     private final LanguageManager lang;
     private final DatabaseManager db;
+    private final RewardService rewards;
 
     public AdminActions(@NotNull ScoreService scores, @NotNull Settings settings,
-                        @NotNull LanguageManager lang, @NotNull DatabaseManager db) {
+                        @NotNull LanguageManager lang, @NotNull DatabaseManager db,
+                        @NotNull RewardService rewards) {
         this.scores = scores;
         this.settings = settings;
         this.lang = lang;
         this.db = db;
+        this.rewards = rewards;
     }
 
     /** Apply SET/ADD/TAKE to a player by name and report the result to {@code sender}. */
@@ -45,6 +50,7 @@ public final class AdminActions {
                 default: newScore = scores.addOnline(id, -amount); break;
             }
             scores.saveAsync(id);
+            grantRankUps(online, newScore);
             feedback(sender, mode, online.getName(), newScore, amount);
             return;
         }
@@ -94,6 +100,18 @@ public final class AdminActions {
                 lang.send(sender, "score_take", "%player%", name,
                         "%amount%", String.valueOf(amount), "%score%", String.valueOf(newScore));
                 break;
+        }
+    }
+
+    /** Grant rank-up rewards when an admin change pushes an online player into a higher rank. */
+    private void grantRankUps(@NotNull Player online, int newScore) {
+        if (!settings.rewardsEnabled) {
+            return;
+        }
+        for (Rank rank : scores.claimRankUps(online.getUniqueId())) {
+            rewards.give(online, rank.reward(),
+                    "%rank%", rank.display(),
+                    "%score%", String.valueOf(newScore));
         }
     }
 

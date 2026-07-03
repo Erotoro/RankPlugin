@@ -1,0 +1,66 @@
+# RankPlugin - 日本語 (MiniMessage 形式)
+# 各メッセージの上に使用可能なプレースホルダーを記載しています。%prefix% は下記の接頭辞に置き換えられます。
+prefix: "<dark_gray>[<aqua>Rank</aqua>]</dark_gray> "
+
+messages:
+  # %player% %score%
+  join: "%prefix%<green>おかえりなさい、<yellow>%player%</yellow>さん！ポイント：<yellow>%score%</yellow>。"
+  # プレイヤーが初めて接続したときに 'join' の代わりに表示されます。%player% %score%
+  join_first: "%prefix%<green>ようこそ、<yellow>%player%</yellow>さん！開始ポイント：<yellow>%score%</yellow>。"
+  # %killer% %points_add% %killer_score%
+  kill: "%prefix%<yellow>%killer%</yellow><green> が <yellow>+%points_add%</yellow> 獲得！合計：<yellow>%killer_score%</yellow>。"
+  # %dead% %points_subtract% %dead_score%
+  death: "%prefix%<red>%dead%</red><gray> が <yellow>-%points_subtract%</yellow> 失いました。合計：<yellow>%dead_score%</yellow>。"
+  # %player% %streak% %bonus%
+  killstreak: "%prefix%<gradient:#ffd700:#ff8c00>%player% が %streak% 連続キル中！</gradient> <green>+%bonus% ボーナス</green>。"
+  # %score%
+  rank: "%prefix%<green>現在のポイント：<yellow>%score%</yellow>。"
+  # %player% %score%
+  rank_other: "%prefix%<green><yellow>%player%</yellow> のポイント：<yellow>%score%</yellow>。"
+
+  # ranks.enabled が true の場合、'rank'/'rank_other' の代わりに表示されます。
+  # %score% %rank% %rank_color% %next_rank% %progress% %progress_bar%
+  rank_ranked: "%prefix%<green>ランク：%rank% <gray>(<yellow>%score%</yellow> pt)</gray> <dark_gray>|</dark_gray> %progress_bar% <yellow>%progress%%</yellow> <dark_gray>→</dark_gray> %next_rank%"
+  # %player% %score% %rank% %rank_color% %next_rank% %progress% %progress_bar%
+  rank_other_ranked: "%prefix%<green><yellow>%player%</yellow> <dark_gray>»</dark_gray> ランク：%rank% <gray>(<yellow>%score%</yellow> pt)</gray>"
+
+  # 戦闘統計 (/rank stats [プレイヤー])
+  # %kills% %deaths% %kdr% %streak% %max_streak%
+  stats_self: "%prefix%<gold>あなたの統計</gold> <dark_gray>»</dark_gray> <white>キル：</white> <green>%kills%</green> <white>デス：</white> <red>%deaths%</red> <white>KDR：</white> <yellow>%kdr%</yellow> <white>連続キル：</white> <aqua>%streak%</aqua> <white>最高：</white> <aqua>%max_streak%</aqua>"
+  # %player% %kills% %deaths% %kdr% %streak% %max_streak%
+  stats_other: "%prefix%<gold><yellow>%player%</yellow> の統計</gold> <dark_gray>»</dark_gray> <white>キル：</white> <green>%kills%</green> <white>デス：</white> <red>%deaths%</red> <white>KDR：</white> <yellow>%kdr%</yellow> <white>最高連続キル：</white> <aqua>%max_streak%</aqua>"
+
+  # ランキング (/rank top)
+  top_header: "%prefix%<gold><bold>ランキング</bold></gold>"
+  # %position% %player% %score%
+  top_entry: "<gray>#%position% <yellow>%player%</yellow> <dark_gray>-</dark_gray> <aqua>%score%</aqua>"
+  top_empty: "%prefix%<gray>まだランクインしたプレイヤーはいません。"
+
+  # 管理者向けメッセージ
+  # %player% %score%
+  score_set: "%prefix%<green><yellow>%player%</yellow> のポイントを <yellow>%score%</yellow> に設定しました。"
+  # %player% %amount% %score%
+  score_add: "%prefix%<green><yellow>%player%</yellow> に <yellow>+%amount%</yellow> ポイントを付与しました（現在 <yellow>%score%</yellow>）。"
+  score_take: "%prefix%<green><yellow>%player%</yellow> から <yellow>%amount%</yellow> ポイントを減算しました（現在 <yellow>%score%</yellow>）。"
+  reset_success: "%prefix%<green><yellow>%player%</yellow> のポイントを <yellow>%initial%</yellow> にリセットしました。"
+  reset_target: "%prefix%<yellow>管理者があなたのポイントを <yellow>%initial%</yellow> にリセットしました。"
+
+  # 使い方 / エラー
+  usage_ranksystem: "%prefix%<yellow>使い方：<gray>/ranksystem reload | set | add | take [プレイヤー] [数量]</gray>"
+  usage_rank_admin: "%prefix%<yellow>使い方：<gray>/rank set|add|take [プレイヤー] [数量]</gray>"
+  reset_usage: "%prefix%<yellow>使い方：<gray>/reset [プレイヤー]</gray>"
+  reload: "%prefix%<green>RankPlugin を再読み込みしました。"
+  player_not_found: "%prefix%<red>プレイヤーが見つかりません。"
+  invalid_number: "%prefix%<red>'%input%' は有効な数字ではありません。"
+  players_only: "%prefix%<red>このコマンドはプレイヤーのみ使用できます。"
+  no_permission: "%prefix%<red>このコマンドを使用する権限がありません。"
+  db_error: "%prefix%<red>データベースエラーが発生しました。管理者にお問い合わせください。"
+
+  # シーズン管理 (/ranksystem season ...)
+  season_disabled: "%prefix%<red>シーズン機能は設定で無効になっています。"
+  # %season%
+  season_info: "%prefix%<green>現在のシーズン：<yellow>%season%</yellow>。"
+  season_reset_confirm: "%prefix%<yellow>すべてのスコアをアーカイブしてリセットします。実行するには <gray>/ranksystem season reset confirm</gray> と入力してください。"
+  season_busy: "%prefix%<red>シーズンのリセットは既に進行中です。"
+  # %season%
+  season_reset_done: "%prefix%<green>シーズンのリセットが完了しました — 現在シーズン <yellow>%season%</yellow>。"

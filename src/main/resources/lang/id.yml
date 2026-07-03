@@ -1,0 +1,66 @@
+# RankPlugin - Bahasa Indonesia (format MiniMessage)
+# Placeholder yang tersedia tercantum di atas setiap pesan. %prefix% diganti dengan prefiks di bawah.
+prefix: "<dark_gray>[<aqua>Rank</aqua>]</dark_gray> "
+
+messages:
+  # %player% %score%
+  join: "%prefix%<green>Selamat datang kembali, <yellow>%player%</yellow>! Poinmu: <yellow>%score%</yellow>."
+  # Ditampilkan menggantikan 'join' saat pemain pertama kali bergabung. %player% %score%
+  join_first: "%prefix%<green>Selamat datang, <yellow>%player%</yellow>! Kamu mulai dengan <yellow>%score%</yellow> poin."
+  # %killer% %points_add% %killer_score%
+  kill: "%prefix%<yellow>%killer%</yellow> <green>mendapatkan <yellow>+%points_add%</yellow>! Total: <yellow>%killer_score%</yellow>."
+  # %dead% %points_subtract% %dead_score%
+  death: "%prefix%<red>%dead%</red> <gray>kehilangan <yellow>-%points_subtract%</yellow>. Total: <yellow>%dead_score%</yellow>."
+  # %player% %streak% %bonus%
+  killstreak: "%prefix%<gradient:#ffd700:#ff8c00>%player% mencetak %streak% pembunuhan beruntun!</gradient> <green>+%bonus% bonus</green>."
+  # %score%
+  rank: "%prefix%<green>Poinmu saat ini: <yellow>%score%</yellow>."
+  # %player% %score%
+  rank_other: "%prefix%<green>Poin <yellow>%player%</yellow>: <yellow>%score%</yellow>."
+
+  # Ditampilkan menggantikan 'rank'/'rank_other' saat ranks.enabled bernilai true.
+  # %score% %rank% %rank_color% %next_rank% %progress% %progress_bar%
+  rank_ranked: "%prefix%<green>Peringkat: %rank% <gray>(<yellow>%score%</yellow> poin)</gray> <dark_gray>|</dark_gray> %progress_bar% <yellow>%progress%%</yellow> <dark_gray>→</dark_gray> %next_rank%"
+  # %player% %score% %rank% %rank_color% %next_rank% %progress% %progress_bar%
+  rank_other_ranked: "%prefix%<green><yellow>%player%</yellow> <dark_gray>»</dark_gray> Peringkat: %rank% <gray>(<yellow>%score%</yellow> poin)</gray>"
+
+  # Statistik pertarungan (/rank stats [pemain])
+  # %kills% %deaths% %kdr% %streak% %max_streak%
+  stats_self: "%prefix%<gold>Statistikmu</gold> <dark_gray>»</dark_gray> <white>Pembunuhan:</white> <green>%kills%</green> <white>Kematian:</white> <red>%deaths%</red> <white>KDR:</white> <yellow>%kdr%</yellow> <white>Beruntun:</white> <aqua>%streak%</aqua> <white>Terbaik:</white> <aqua>%max_streak%</aqua>"
+  # %player% %kills% %deaths% %kdr% %streak% %max_streak%
+  stats_other: "%prefix%<gold>Statistik <yellow>%player%</yellow></gold> <dark_gray>»</dark_gray> <white>Pembunuhan:</white> <green>%kills%</green> <white>Kematian:</white> <red>%deaths%</red> <white>KDR:</white> <yellow>%kdr%</yellow> <white>Beruntun terbaik:</white> <aqua>%max_streak%</aqua>"
+
+  # Papan peringkat (/rank top)
+  top_header: "%prefix%<gold><bold>Pemain teratas</bold></gold>"
+  # %position% %player% %score%
+  top_entry: "<gray>#%position% <yellow>%player%</yellow> <dark_gray>-</dark_gray> <aqua>%score%</aqua>"
+  top_empty: "%prefix%<gray>Belum ada pemain di peringkat."
+
+  # Umpan balik admin
+  # %player% %score%
+  score_set: "%prefix%<green>Poin <yellow>%player%</yellow> diatur menjadi <yellow>%score%</yellow>."
+  # %player% %amount% %score%
+  score_add: "%prefix%<green>Memberi <yellow>%player%</yellow> <yellow>+%amount%</yellow> poin (sekarang <yellow>%score%</yellow>)."
+  score_take: "%prefix%<green>Mengambil <yellow>%amount%</yellow> poin dari <yellow>%player%</yellow> (sekarang <yellow>%score%</yellow>)."
+  reset_success: "%prefix%<green>Poin <yellow>%player%</yellow> disetel ulang ke <yellow>%initial%</yellow>."
+  reset_target: "%prefix%<yellow>Poinmu disetel ulang oleh administrator ke <yellow>%initial%</yellow>."
+
+  # Penggunaan / kesalahan
+  usage_ranksystem: "%prefix%<yellow>Penggunaan: <gray>/ranksystem reload | set | add | take [pemain] [jumlah]</gray>"
+  usage_rank_admin: "%prefix%<yellow>Penggunaan: <gray>/rank set|add|take [pemain] [jumlah]</gray>"
+  reset_usage: "%prefix%<yellow>Penggunaan: <gray>/reset [pemain]</gray>"
+  reload: "%prefix%<green>RankPlugin dimuat ulang."
+  player_not_found: "%prefix%<red>Pemain tidak ditemukan."
+  invalid_number: "%prefix%<red>'%input%' bukan angka yang valid."
+  players_only: "%prefix%<red>Perintah ini hanya dapat digunakan oleh pemain."
+  no_permission: "%prefix%<red>Kamu tidak punya izin untuk menggunakan perintah ini."
+  db_error: "%prefix%<red>Terjadi kesalahan basis data. Silakan hubungi administrator."
+
+  # Manajemen musim (/ranksystem season ...)
+  season_disabled: "%prefix%<red>Musim dinonaktifkan di konfigurasi."
+  # %season%
+  season_info: "%prefix%<green>Musim saat ini: <yellow>%season%</yellow>."
+  season_reset_confirm: "%prefix%<yellow>Ini akan mengarsipkan dan mereset SEMUA poin. Ketik <gray>/ranksystem season reset confirm</gray> untuk melanjutkan."
+  season_busy: "%prefix%<red>Reset musim sedang berlangsung."
+  # %season%
+  season_reset_done: "%prefix%<green>Reset musim selesai — sekarang musim <yellow>%season%</yellow>."

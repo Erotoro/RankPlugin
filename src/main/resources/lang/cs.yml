@@ -1,0 +1,66 @@
+# RankPlugin - Čeština (formát MiniMessage)
+# Nad každou zprávou jsou uvedeny dostupné zástupné symboly. %prefix% se nahradí předponou níže.
+prefix: "<dark_gray>[<aqua>Rank</aqua>]</dark_gray> "
+
+messages:
+  # %player% %score%
+  join: "%prefix%<green>Vítej zpět, <yellow>%player%</yellow>! Tvé body: <yellow>%score%</yellow>."
+  # Zobrazí se místo 'join' při úplně prvním připojení hráče. %player% %score%
+  join_first: "%prefix%<green>Vítej, <yellow>%player%</yellow>! Začínáš s <yellow>%score%</yellow> body."
+  # %killer% %points_add% %killer_score%
+  kill: "%prefix%<yellow>%killer%</yellow> <green>získal <yellow>+%points_add%</yellow>! Celkem: <yellow>%killer_score%</yellow>."
+  # %dead% %points_subtract% %dead_score%
+  death: "%prefix%<red>%dead%</red> <gray>ztratil <yellow>-%points_subtract%</yellow>. Celkem: <yellow>%dead_score%</yellow>."
+  # %player% %streak% %bonus%
+  killstreak: "%prefix%<gradient:#ffd700:#ff8c00>%player% má sérii %streak% zabití!</gradient> <green>+%bonus% bonus</green>."
+  # %score%
+  rank: "%prefix%<green>Tvé aktuální body: <yellow>%score%</yellow>."
+  # %player% %score%
+  rank_other: "%prefix%<green>Body hráče <yellow>%player%</yellow>: <yellow>%score%</yellow>."
+
+  # Zobrazí se místo 'rank'/'rank_other', když je ranks.enabled true.
+  # %score% %rank% %rank_color% %next_rank% %progress% %progress_bar%
+  rank_ranked: "%prefix%<green>Hodnost: %rank% <gray>(<yellow>%score%</yellow> b.)</gray> <dark_gray>|</dark_gray> %progress_bar% <yellow>%progress%%</yellow> <dark_gray>→</dark_gray> %next_rank%"
+  # %player% %score% %rank% %rank_color% %next_rank% %progress% %progress_bar%
+  rank_other_ranked: "%prefix%<green><yellow>%player%</yellow> <dark_gray>»</dark_gray> Hodnost: %rank% <gray>(<yellow>%score%</yellow> b.)</gray>"
+
+  # Statistiky soubojů (/rank stats [hráč])
+  # %kills% %deaths% %kdr% %streak% %max_streak%
+  stats_self: "%prefix%<gold>Tvé statistiky</gold> <dark_gray>»</dark_gray> <white>Zabití:</white> <green>%kills%</green> <white>Úmrtí:</white> <red>%deaths%</red> <white>KDR:</white> <yellow>%kdr%</yellow> <white>Série:</white> <aqua>%streak%</aqua> <white>Nejlepší:</white> <aqua>%max_streak%</aqua>"
+  # %player% %kills% %deaths% %kdr% %streak% %max_streak%
+  stats_other: "%prefix%<gold>Statistiky hráče <yellow>%player%</yellow></gold> <dark_gray>»</dark_gray> <white>Zabití:</white> <green>%kills%</green> <white>Úmrtí:</white> <red>%deaths%</red> <white>KDR:</white> <yellow>%kdr%</yellow> <white>Nejlepší série:</white> <aqua>%max_streak%</aqua>"
+
+  # Žebříček (/rank top)
+  top_header: "%prefix%<gold><bold>Nejlepší hráči</bold></gold>"
+  # %position% %player% %score%
+  top_entry: "<gray>#%position% <yellow>%player%</yellow> <dark_gray>-</dark_gray> <aqua>%score%</aqua>"
+  top_empty: "%prefix%<gray>Zatím žádní hráči v žebříčku."
+
+  # Zprávy pro administrátory
+  # %player% %score%
+  score_set: "%prefix%<green>Body hráče <yellow>%player%</yellow> nastaveny na <yellow>%score%</yellow>."
+  # %player% %amount% %score%
+  score_add: "%prefix%<green>Hráči <yellow>%player%</yellow> přidáno <yellow>+%amount%</yellow> bodů (nyní <yellow>%score%</yellow>)."
+  score_take: "%prefix%<green>Hráči <yellow>%player%</yellow> odebráno <yellow>%amount%</yellow> bodů (nyní <yellow>%score%</yellow>)."
+  reset_success: "%prefix%<green>Body hráče <yellow>%player%</yellow> byly resetovány na <yellow>%initial%</yellow>."
+  reset_target: "%prefix%<yellow>Tvé body byly administrátorem resetovány na <yellow>%initial%</yellow>."
+
+  # Použití / chyby
+  usage_ranksystem: "%prefix%<yellow>Použití: <gray>/ranksystem reload | set | add | take [hráč] [počet]</gray>"
+  usage_rank_admin: "%prefix%<yellow>Použití: <gray>/rank set|add|take [hráč] [počet]</gray>"
+  reset_usage: "%prefix%<yellow>Použití: <gray>/reset [hráč]</gray>"
+  reload: "%prefix%<green>RankPlugin byl znovu načten."
+  player_not_found: "%prefix%<red>Hráč nenalezen."
+  invalid_number: "%prefix%<red>'%input%' není platné číslo."
+  players_only: "%prefix%<red>Tento příkaz mohou použít pouze hráči."
+  no_permission: "%prefix%<red>Nemáš oprávnění použít tento příkaz."
+  db_error: "%prefix%<red>Došlo k chybě databáze. Kontaktuj administrátora."
+
+  # Správa sezóny (/ranksystem season ...)
+  season_disabled: "%prefix%<red>Sezóny jsou v konfiguraci vypnuté."
+  # %season%
+  season_info: "%prefix%<green>Aktuální sezóna: <yellow>%season%</yellow>."
+  season_reset_confirm: "%prefix%<yellow>Toto archivuje a resetuje VŠECHNY body. Pro pokračování zadej <gray>/ranksystem season reset confirm</gray>."
+  season_busy: "%prefix%<red>Reset sezóny už probíhá."
+  # %season%
+  season_reset_done: "%prefix%<green>Reset sezóny dokončen — nyní probíhá sezóna <yellow>%season%</yellow>."

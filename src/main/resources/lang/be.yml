@@ -1,0 +1,66 @@
+# RankPlugin - Беларуская (фармат MiniMessage)
+# Над кожным паведамленнем пералічаны даступныя плэйсхолдэры. %prefix% замяняецца на прэфікс ніжэй.
+prefix: "<dark_gray>[<aqua>Rank</aqua>]</dark_gray> "
+
+messages:
+  # %player% %score%
+  join: "%prefix%<green>З вяртаннем, <yellow>%player%</yellow>! Вашы ачкі: <yellow>%score%</yellow>."
+  # Паказваецца замест 'join' пры самым першым уваходзе гульца. %player% %score%
+  join_first: "%prefix%<green>Сардэчна запрашаем, <yellow>%player%</yellow>! Вы пачынаеце з <yellow>%score%</yellow> ач."
+  # %killer% %points_add% %killer_score%
+  kill: "%prefix%<yellow>%killer%</yellow> <green>атрымаў <yellow>+%points_add%</yellow>! Усяго: <yellow>%killer_score%</yellow>."
+  # %dead% %points_subtract% %dead_score%
+  death: "%prefix%<red>%dead%</red> <gray>страціў <yellow>-%points_subtract%</yellow>. Усяго: <yellow>%dead_score%</yellow>."
+  # %player% %streak% %bonus%
+  killstreak: "%prefix%<gradient:#ffd700:#ff8c00>%player% — серыя з %streak% забойстваў!</gradient> <green>+%bonus% бонуса</green>."
+  # %score%
+  rank: "%prefix%<green>Вашы бягучыя ачкі: <yellow>%score%</yellow>."
+  # %player% %score%
+  rank_other: "%prefix%<green>Ачкі гульца <yellow>%player%</yellow>: <yellow>%score%</yellow>."
+
+  # Паказваецца замест 'rank'/'rank_other', калі ranks.enabled роўны true.
+  # %score% %rank% %rank_color% %next_rank% %progress% %progress_bar%
+  rank_ranked: "%prefix%<green>Ранг: %rank% <gray>(<yellow>%score%</yellow> ач.)</gray> <dark_gray>|</dark_gray> %progress_bar% <yellow>%progress%%</yellow> <dark_gray>→</dark_gray> %next_rank%"
+  # %player% %score% %rank% %rank_color% %next_rank% %progress% %progress_bar%
+  rank_other_ranked: "%prefix%<green><yellow>%player%</yellow> <dark_gray>»</dark_gray> Ранг: %rank% <gray>(<yellow>%score%</yellow> ач.)</gray>"
+
+  # Баявая статыстыка (/rank stats [гулец])
+  # %kills% %deaths% %kdr% %streak% %max_streak%
+  stats_self: "%prefix%<gold>Ваша статыстыка</gold> <dark_gray>»</dark_gray> <white>Забойствы:</white> <green>%kills%</green> <white>Смерці:</white> <red>%deaths%</red> <white>KDR:</white> <yellow>%kdr%</yellow> <white>Серыя:</white> <aqua>%streak%</aqua> <white>Рэкорд:</white> <aqua>%max_streak%</aqua>"
+  # %player% %kills% %deaths% %kdr% %streak% %max_streak%
+  stats_other: "%prefix%<gold>Статыстыка гульца <yellow>%player%</yellow></gold> <dark_gray>»</dark_gray> <white>Забойствы:</white> <green>%kills%</green> <white>Смерці:</white> <red>%deaths%</red> <white>KDR:</white> <yellow>%kdr%</yellow> <white>Лепшая серыя:</white> <aqua>%max_streak%</aqua>"
+
+  # Табліца лідараў (/rank top)
+  top_header: "%prefix%<gold><bold>Лепшыя гульцы</bold></gold>"
+  # %position% %player% %score%
+  top_entry: "<gray>#%position% <yellow>%player%</yellow> <dark_gray>-</dark_gray> <aqua>%score%</aqua>"
+  top_empty: "%prefix%<gray>Пакуль няма гульцоў у рэйтынгу."
+
+  # Паведамленні адміністратару
+  # %player% %score%
+  score_set: "%prefix%<green>Ачкі гульца <yellow>%player%</yellow> усталяваны на <yellow>%score%</yellow>."
+  # %player% %amount% %score%
+  score_add: "%prefix%<green>Гульцу <yellow>%player%</yellow> дадзена <yellow>+%amount%</yellow> ачкоў (цяпер <yellow>%score%</yellow>)."
+  score_take: "%prefix%<green>У гульца <yellow>%player%</yellow> знята <yellow>%amount%</yellow> ачкоў (цяпер <yellow>%score%</yellow>)."
+  reset_success: "%prefix%<green>Ачкі гульца <yellow>%player%</yellow> скінуты да <yellow>%initial%</yellow>."
+  reset_target: "%prefix%<yellow>Вашы ачкі былі скінуты адміністратарам да <yellow>%initial%</yellow>."
+
+  # Выкарыстанне / памылкі
+  usage_ranksystem: "%prefix%<yellow>Выкарыстанне: <gray>/ranksystem reload | set | add | take [гулец] [колькасць]</gray>"
+  usage_rank_admin: "%prefix%<yellow>Выкарыстанне: <gray>/rank set|add|take [гулец] [колькасць]</gray>"
+  reset_usage: "%prefix%<yellow>Выкарыстанне: <gray>/reset [гулец]</gray>"
+  reload: "%prefix%<green>RankPlugin перазагружаны."
+  player_not_found: "%prefix%<red>Гулец не знойдзены."
+  invalid_number: "%prefix%<red>'%input%' — не лік."
+  players_only: "%prefix%<red>Гэту каманду можа выкарыстоўваць толькі гулец."
+  no_permission: "%prefix%<red>У вас няма правоў для выкарыстання гэтай каманды."
+  db_error: "%prefix%<red>Памылка базы даных. Звярніцеся да адміністратара."
+
+  # Кіраванне сезонам (/ranksystem season ...)
+  season_disabled: "%prefix%<red>Сезоны адключаны ў канфігурацыі."
+  # %season%
+  season_info: "%prefix%<green>Бягучы сезон: <yellow>%season%</yellow>."
+  season_reset_confirm: "%prefix%<yellow>Гэта заархівуе і скіне ЎСЕ ачкі. Увядзіце <gray>/ranksystem season reset confirm</gray> для пацвярджэння."
+  season_busy: "%prefix%<red>Скід сезону ўжо выконваецца."
+  # %season%
+  season_reset_done: "%prefix%<green>Скід сезону завершаны — цяпер ідзе сезон <yellow>%season%</yellow>."

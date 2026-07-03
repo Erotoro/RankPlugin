@@ -6,6 +6,8 @@ prefix: "<dark_gray>[<aqua>Rank</aqua>]</dark_gray> "
 messages:
   # %player% %score%
   join: "%prefix%<green>З поверненням, <yellow>%player%</yellow>! Ваші очки: <yellow>%score%</yellow>."
+  # Показується замість 'join' під час самого першого входу гравця. %player% %score%
+  join_first: "%prefix%<green>Ласкаво просимо, <yellow>%player%</yellow>! Ви починаєте з <yellow>%score%</yellow> очок."
   # %killer% %points_add% %killer_score%
   kill: "%prefix%<yellow>%killer%</yellow> <green>отримав <yellow>+%points_add%</yellow>! Усього: <yellow>%killer_score%</yellow>."
   # %dead% %points_subtract% %dead_score%
@@ -16,6 +18,18 @@ messages:
   rank: "%prefix%<green>Ваші поточні очки: <yellow>%score%</yellow>."
   # %player% %score%
   rank_other: "%prefix%<green>Очки гравця <yellow>%player%</yellow>: <yellow>%score%</yellow>."
+
+  # Показується замість 'rank'/'rank_other', коли ranks.enabled: true.
+  # %score% %rank% %rank_color% %next_rank% %progress% %progress_bar%
+  rank_ranked: "%prefix%<green>Ранг: %rank% <gray>(<yellow>%score%</yellow> очк.)</gray> <dark_gray>|</dark_gray> %progress_bar% <yellow>%progress%%</yellow> <dark_gray>→</dark_gray> %next_rank%"
+  # %player% %score% %rank% %rank_color% %next_rank% %progress% %progress_bar%
+  rank_other_ranked: "%prefix%<green><yellow>%player%</yellow> <dark_gray>»</dark_gray> Ранг: %rank% <gray>(<yellow>%score%</yellow> очк.)</gray>"
+
+  # Бойова статистика (/rank stats [гравець])
+  # %kills% %deaths% %kdr% %streak% %max_streak%
+  stats_self: "%prefix%<gold>Ваша статистика</gold> <dark_gray>»</dark_gray> <white>Вбивства:</white> <green>%kills%</green> <white>Смерті:</white> <red>%deaths%</red> <white>KDR:</white> <yellow>%kdr%</yellow> <white>Серія:</white> <aqua>%streak%</aqua> <white>Рекорд:</white> <aqua>%max_streak%</aqua>"
+  # %player% %kills% %deaths% %kdr% %streak% %max_streak%
+  stats_other: "%prefix%<gold>Статистика <yellow>%player%</yellow></gold> <dark_gray>»</dark_gray> <white>Вбивства:</white> <green>%kills%</green> <white>Смерті:</white> <red>%deaths%</red> <white>KDR:</white> <yellow>%kdr%</yellow> <white>Рекорд серії:</white> <aqua>%max_streak%</aqua>"
 
   # Таблиця лідерів (/rank top)
   top_header: "%prefix%<gold><bold>Топ гравців</bold></gold>"
@@ -42,3 +56,12 @@ messages:
   players_only: "%prefix%<red>Цю команду може використовувати лише гравець."
   no_permission: "%prefix%<red>У вас немає прав для використання цієї команди."
   db_error: "%prefix%<red>Помилка бази даних. Зверніться до адміністратора."
+
+  # Керування сезоном (/ranksystem season ...)
+  season_disabled: "%prefix%<red>Сезони вимкнено в конфізі."
+  # %season%
+  season_info: "%prefix%<green>Поточний сезон: <yellow>%season%</yellow>."
+  season_reset_confirm: "%prefix%<yellow>Це заархівує та скине ВСІ очки. Введіть <gray>/ranksystem season reset confirm</gray> для підтвердження."
+  season_busy: "%prefix%<red>Скидання сезону вже виконується."
+  # %season%
+  season_reset_done: "%prefix%<green>Скидання сезону завершено — тепер триває сезон <yellow>%season%</yellow>."

@@ -29,7 +29,8 @@ class LangFilesTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"en", "ru", "ua"})
+    @ValueSource(strings = {"en", "ru", "ua", "zh", "ko", "ja", "cs", "it", "pl", "fr", "es",
+            "hi", "id", "ro", "pt", "pt_br", "be"})
     void everyMessageIsValidMiniMessage(String code) {
         YamlConfiguration cfg = loadLocale(code);
         String prefix = cfg.getString("prefix", "");
@@ -47,16 +48,19 @@ class LangFilesTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"en", "ru", "ua"})
+    @ValueSource(strings = {"en", "ru", "ua", "zh", "ko", "ja", "cs", "it", "pl", "fr", "es",
+            "hi", "id", "ro", "pt", "pt_br", "be"})
     void allRequiredKeysPresent(String code) {
         ConfigurationSection messages = loadLocale(code).getConfigurationSection("messages");
         assertNotNull(messages);
         String[] required = {
-                "join", "kill", "death", "killstreak", "rank", "rank_other",
+                "join", "join_first", "kill", "death", "killstreak", "rank", "rank_other",
+                "rank_ranked", "rank_other_ranked", "stats_self", "stats_other",
                 "top_header", "top_entry", "top_empty",
                 "score_set", "score_add", "score_take", "reset_success", "reset_target",
                 "usage_ranksystem", "usage_rank_admin", "reset_usage", "reload",
-                "player_not_found", "invalid_number", "players_only", "no_permission", "db_error"
+                "player_not_found", "invalid_number", "players_only", "no_permission", "db_error",
+                "season_disabled", "season_info", "season_reset_confirm", "season_busy", "season_reset_done"
         };
         for (String key : required) {
             assertTrue(messages.contains(key), code + ".yml is missing message: " + key);

@@ -6,8 +6,11 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.rankplugin.rankplugin.config.Rank;
+import org.rankplugin.rankplugin.config.Reward;
 import org.rankplugin.rankplugin.config.Settings;
 import org.rankplugin.rankplugin.lang.LanguageManager;
+import org.rankplugin.rankplugin.service.RewardService;
 import org.rankplugin.rankplugin.service.ScoreService;
 import org.jetbrains.annotations.NotNull;
 
@@ -21,24 +24,30 @@ public final class PlayerListener implements Listener {
     private final ScoreService scores;
     private final Settings settings;
     private final LanguageManager lang;
+    private final RewardService rewards;
 
     // killer -> (victim -> last kill epoch millis), for anti-farm cooldown.
     private final Map<UUID, Map<UUID, Long>> lastKill = new ConcurrentHashMap<>();
-    // player -> current consecutive kills without dying.
-    private final Map<UUID, Integer> killStreaks = new ConcurrentHashMap<>();
 
-    public PlayerListener(@NotNull ScoreService scores, @NotNull Settings settings, @NotNull LanguageManager lang) {
+    public PlayerListener(@NotNull ScoreService scores, @NotNull Settings settings,
+                          @NotNull LanguageManager lang, @NotNull RewardService rewards) {
         this.scores = scores;
         this.settings = settings;
         this.lang = lang;
+        this.rewards = rewards;
     }
 
     @EventHandler
     public void onJoin(@NotNull PlayerJoinEvent e) {
         Player p = e.getPlayer();
-        scores.loadAsync(p, score -> lang.send(p, "join",
-                "%player%", p.getName(),
-                "%score%", String.valueOf(score)));
+        scores.loadAsync(p, (score, firstJoin) -> {
+            if (!settings.joinMessageEnabled) {
+                return;
+            }
+            lang.send(p, firstJoin ? "join_first" : "join",
+                    "%player%", p.getName(),
+                    "%score%", String.valueOf(score));
+        });
     }
 
     @EventHandler
@@ -46,14 +55,13 @@ public final class PlayerListener implements Listener {
         UUID id = e.getPlayer().getUniqueId();
         scores.unloadAsync(id);
         lastKill.remove(id);
-        killStreaks.remove(id);
     }
 
     @EventHandler
     public void onDeath(@NotNull PlayerDeathEvent e) {
         Player dead = e.getEntity();
         // The victim's death always breaks their own streak, even from non-PvP causes.
-        killStreaks.put(dead.getUniqueId(), 0);
+        scores.resetStreak(dead.getUniqueId());
 
         Player killer = dead.getKiller();
         if (killer == null || killer.getUniqueId().equals(dead.getUniqueId())) {
@@ -61,7 +69,7 @@ public final class PlayerListener implements Listener {
         }
 
         if (settings.antiFarmEnabled && isFarming(killer, dead)) {
-            return; // alt/repeat farming — no points, no streak credit
+            return; // alt/repeat farming — no points, no stat credit, no streak credit
         }
 
         UUID killerId = killer.getUniqueId();
@@ -82,6 +90,13 @@ public final class PlayerListener implements Listener {
         int killerScore = scores.addOnline(killerId, pointsAdd);
         int deadScore = scores.addOnline(deadId, -pointsSubtract);
 
+        // Count the PvP kill/death (only for kills that actually score — past the anti-farm gate).
+        scores.addKill(killerId);
+        scores.addDeath(deadId);
+        // Advance the streak (and the best-streak stat) BEFORE persisting, so the immediate save
+        // below captures the kill, the death and the updated streak together.
+        int streak = scores.incrementStreak(killerId);
+
         // Persist immediately so a crash never rewinds a kill.
         scores.saveAsync(killerId);
         scores.saveAsync(deadId);
@@ -95,15 +110,36 @@ public final class PlayerListener implements Listener {
                 "%points_subtract%", String.valueOf(pointsSubtract),
                 "%dead_score%", String.valueOf(deadScore));
 
-        handleKillStreak(killer);
+        handleKillStreak(killer, streak);
+        grantRewards(killer);
     }
 
-    private void handleKillStreak(@NotNull Player killer) {
+    /** Fire rank-up and kill-milestone rewards for the killer (after any streak bonus is applied). */
+    private void grantRewards(@NotNull Player killer) {
+        if (!settings.rewardsEnabled) {
+            return;
+        }
+        UUID id = killer.getUniqueId();
+        for (Rank rank : scores.claimRankUps(id)) {
+            rewards.give(killer, rank.reward(),
+                    "%rank%", rank.display(),
+                    "%score%", String.valueOf(scores.get(id)));
+        }
+        int kills = scores.getKills(id);
+        Reward at = settings.milestoneAt.get(kills);
+        if (at != null) {
+            rewards.give(killer, at, "%kills%", String.valueOf(kills));
+        }
+        if (settings.milestoneEvery > 0 && kills % settings.milestoneEvery == 0) {
+            rewards.give(killer, settings.milestoneEveryReward, "%kills%", String.valueOf(kills));
+        }
+    }
+
+    private void handleKillStreak(@NotNull Player killer, int streak) {
         if (!settings.killstreakEnabled || settings.killstreakRewards.isEmpty()) {
             return;
         }
         UUID id = killer.getUniqueId();
-        int streak = killStreaks.merge(id, 1, Integer::sum);
         Integer bonus = settings.killstreakRewards.get(streak);
         if (bonus == null) {
             return;

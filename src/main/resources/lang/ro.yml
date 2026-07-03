@@ -1,0 +1,66 @@
+# RankPlugin - Română (format MiniMessage)
+# Deasupra fiecărui mesaj sunt listate variabilele disponibile. %prefix% este înlocuit cu prefixul de mai jos.
+prefix: "<dark_gray>[<aqua>Rank</aqua>]</dark_gray> "
+
+messages:
+  # %player% %score%
+  join: "%prefix%<green>Bine ai revenit, <yellow>%player%</yellow>! Punctele tale: <yellow>%score%</yellow>."
+  # Afișat în locul 'join' la prima conectare a jucătorului. %player% %score%
+  join_first: "%prefix%<green>Bine ai venit, <yellow>%player%</yellow>! Începi cu <yellow>%score%</yellow> puncte."
+  # %killer% %points_add% %killer_score%
+  kill: "%prefix%<yellow>%killer%</yellow> <green>a câștigat <yellow>+%points_add%</yellow>! Total: <yellow>%killer_score%</yellow>."
+  # %dead% %points_subtract% %dead_score%
+  death: "%prefix%<red>%dead%</red> <gray>a pierdut <yellow>-%points_subtract%</yellow>. Total: <yellow>%dead_score%</yellow>."
+  # %player% %streak% %bonus%
+  killstreak: "%prefix%<gradient:#ffd700:#ff8c00>%player% are o serie de %streak% eliminări!</gradient> <green>+%bonus% bonus</green>."
+  # %score%
+  rank: "%prefix%<green>Punctele tale actuale: <yellow>%score%</yellow>."
+  # %player% %score%
+  rank_other: "%prefix%<green>Punctele lui <yellow>%player%</yellow>: <yellow>%score%</yellow>."
+
+  # Se afișează în locul 'rank'/'rank_other' când ranks.enabled este true.
+  # %score% %rank% %rank_color% %next_rank% %progress% %progress_bar%
+  rank_ranked: "%prefix%<green>Rang: %rank% <gray>(<yellow>%score%</yellow> pct)</gray> <dark_gray>|</dark_gray> %progress_bar% <yellow>%progress%%</yellow> <dark_gray>→</dark_gray> %next_rank%"
+  # %player% %score% %rank% %rank_color% %next_rank% %progress% %progress_bar%
+  rank_other_ranked: "%prefix%<green><yellow>%player%</yellow> <dark_gray>»</dark_gray> Rang: %rank% <gray>(<yellow>%score%</yellow> pct)</gray>"
+
+  # Statistici de luptă (/rank stats [jucător])
+  # %kills% %deaths% %kdr% %streak% %max_streak%
+  stats_self: "%prefix%<gold>Statisticile tale</gold> <dark_gray>»</dark_gray> <white>Eliminări:</white> <green>%kills%</green> <white>Morți:</white> <red>%deaths%</red> <white>KDR:</white> <yellow>%kdr%</yellow> <white>Serie:</white> <aqua>%streak%</aqua> <white>Record:</white> <aqua>%max_streak%</aqua>"
+  # %player% %kills% %deaths% %kdr% %streak% %max_streak%
+  stats_other: "%prefix%<gold>Statisticile lui <yellow>%player%</yellow></gold> <dark_gray>»</dark_gray> <white>Eliminări:</white> <green>%kills%</green> <white>Morți:</white> <red>%deaths%</red> <white>KDR:</white> <yellow>%kdr%</yellow> <white>Cea mai bună serie:</white> <aqua>%max_streak%</aqua>"
+
+  # Clasament (/rank top)
+  top_header: "%prefix%<gold><bold>Cei mai buni jucători</bold></gold>"
+  # %position% %player% %score%
+  top_entry: "<gray>#%position% <yellow>%player%</yellow> <dark_gray>-</dark_gray> <aqua>%score%</aqua>"
+  top_empty: "%prefix%<gray>Încă niciun jucător în clasament."
+
+  # Mesaje pentru administratori
+  # %player% %score%
+  score_set: "%prefix%<green>Punctele lui <yellow>%player%</yellow> setate la <yellow>%score%</yellow>."
+  # %player% %amount% %score%
+  score_add: "%prefix%<green>S-au acordat <yellow>+%amount%</yellow> puncte lui <yellow>%player%</yellow> (acum <yellow>%score%</yellow>)."
+  score_take: "%prefix%<green>S-au luat <yellow>%amount%</yellow> puncte de la <yellow>%player%</yellow> (acum <yellow>%score%</yellow>)."
+  reset_success: "%prefix%<green>Punctele lui <yellow>%player%</yellow> au fost resetate la <yellow>%initial%</yellow>."
+  reset_target: "%prefix%<yellow>Punctele tale au fost resetate de un administrator la <yellow>%initial%</yellow>."
+
+  # Utilizare / erori
+  usage_ranksystem: "%prefix%<yellow>Utilizare: <gray>/ranksystem reload | set | add | take [jucător] [cantitate]</gray>"
+  usage_rank_admin: "%prefix%<yellow>Utilizare: <gray>/rank set|add|take [jucător] [cantitate]</gray>"
+  reset_usage: "%prefix%<yellow>Utilizare: <gray>/reset [jucător]</gray>"
+  reload: "%prefix%<green>RankPlugin a fost reîncărcat."
+  player_not_found: "%prefix%<red>Jucătorul nu a fost găsit."
+  invalid_number: "%prefix%<red>'%input%' nu este un număr valid."
+  players_only: "%prefix%<red>Această comandă poate fi folosită doar de jucători."
+  no_permission: "%prefix%<red>Nu ai permisiunea de a folosi această comandă."
+  db_error: "%prefix%<red>A apărut o eroare de bază de date. Contactează un administrator."
+
+  # Gestionarea sezonului (/ranksystem season ...)
+  season_disabled: "%prefix%<red>Sezoanele sunt dezactivate în configurație."
+  # %season%
+  season_info: "%prefix%<green>Sezonul curent: <yellow>%season%</yellow>."
+  season_reset_confirm: "%prefix%<yellow>Aceasta va arhiva și reseta TOATE punctele. Rulează <gray>/ranksystem season reset confirm</gray> pentru a continua."
+  season_busy: "%prefix%<red>O resetare de sezon este deja în curs."
+  # %season%
+  season_reset_done: "%prefix%<green>Resetarea sezonului s-a finalizat — acum este sezonul <yellow>%season%</yellow>."

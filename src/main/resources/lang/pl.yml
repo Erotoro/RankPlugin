@@ -1,0 +1,66 @@
+# RankPlugin - Polski (format MiniMessage)
+# Nad każdą wiadomością wymieniono dostępne symbole zastępcze. %prefix% jest zastępowany prefiksem poniżej.
+prefix: "<dark_gray>[<aqua>Rank</aqua>]</dark_gray> "
+
+messages:
+  # %player% %score%
+  join: "%prefix%<green>Witaj ponownie, <yellow>%player%</yellow>! Twoje punkty: <yellow>%score%</yellow>."
+  # Pokazywane zamiast 'join' przy pierwszym połączeniu gracza. %player% %score%
+  join_first: "%prefix%<green>Witaj, <yellow>%player%</yellow>! Zaczynasz z <yellow>%score%</yellow> punktami."
+  # %killer% %points_add% %killer_score%
+  kill: "%prefix%<yellow>%killer%</yellow> <green>zdobył <yellow>+%points_add%</yellow>! Łącznie: <yellow>%killer_score%</yellow>."
+  # %dead% %points_subtract% %dead_score%
+  death: "%prefix%<red>%dead%</red> <gray>stracił <yellow>-%points_subtract%</yellow>. Łącznie: <yellow>%dead_score%</yellow>."
+  # %player% %streak% %bonus%
+  killstreak: "%prefix%<gradient:#ffd700:#ff8c00>%player% ma serię %streak% zabójstw!</gradient> <green>+%bonus% bonusu</green>."
+  # %score%
+  rank: "%prefix%<green>Twoje aktualne punkty: <yellow>%score%</yellow>."
+  # %player% %score%
+  rank_other: "%prefix%<green>Punkty gracza <yellow>%player%</yellow>: <yellow>%score%</yellow>."
+
+  # Wyświetlane zamiast 'rank'/'rank_other', gdy ranks.enabled jest true.
+  # %score% %rank% %rank_color% %next_rank% %progress% %progress_bar%
+  rank_ranked: "%prefix%<green>Ranga: %rank% <gray>(<yellow>%score%</yellow> pkt)</gray> <dark_gray>|</dark_gray> %progress_bar% <yellow>%progress%%</yellow> <dark_gray>→</dark_gray> %next_rank%"
+  # %player% %score% %rank% %rank_color% %next_rank% %progress% %progress_bar%
+  rank_other_ranked: "%prefix%<green><yellow>%player%</yellow> <dark_gray>»</dark_gray> Ranga: %rank% <gray>(<yellow>%score%</yellow> pkt)</gray>"
+
+  # Statystyki walki (/rank stats [gracz])
+  # %kills% %deaths% %kdr% %streak% %max_streak%
+  stats_self: "%prefix%<gold>Twoje statystyki</gold> <dark_gray>»</dark_gray> <white>Zabójstwa:</white> <green>%kills%</green> <white>Śmierci:</white> <red>%deaths%</red> <white>KDR:</white> <yellow>%kdr%</yellow> <white>Seria:</white> <aqua>%streak%</aqua> <white>Najlepsza:</white> <aqua>%max_streak%</aqua>"
+  # %player% %kills% %deaths% %kdr% %streak% %max_streak%
+  stats_other: "%prefix%<gold>Statystyki gracza <yellow>%player%</yellow></gold> <dark_gray>»</dark_gray> <white>Zabójstwa:</white> <green>%kills%</green> <white>Śmierci:</white> <red>%deaths%</red> <white>KDR:</white> <yellow>%kdr%</yellow> <white>Najlepsza seria:</white> <aqua>%max_streak%</aqua>"
+
+  # Ranking (/rank top)
+  top_header: "%prefix%<gold><bold>Najlepsi gracze</bold></gold>"
+  # %position% %player% %score%
+  top_entry: "<gray>#%position% <yellow>%player%</yellow> <dark_gray>-</dark_gray> <aqua>%score%</aqua>"
+  top_empty: "%prefix%<gray>Brak graczy w rankingu."
+
+  # Komunikaty dla administratorów
+  # %player% %score%
+  score_set: "%prefix%<green>Ustawiono punkty gracza <yellow>%player%</yellow> na <yellow>%score%</yellow>."
+  # %player% %amount% %score%
+  score_add: "%prefix%<green>Dodano graczowi <yellow>%player%</yellow> <yellow>+%amount%</yellow> punktów (teraz <yellow>%score%</yellow>)."
+  score_take: "%prefix%<green>Odebrano graczowi <yellow>%player%</yellow> <yellow>%amount%</yellow> punktów (teraz <yellow>%score%</yellow>)."
+  reset_success: "%prefix%<green>Punkty gracza <yellow>%player%</yellow> zresetowano do <yellow>%initial%</yellow>."
+  reset_target: "%prefix%<yellow>Twoje punkty zostały zresetowane przez administratora do <yellow>%initial%</yellow>."
+
+  # Użycie / błędy
+  usage_ranksystem: "%prefix%<yellow>Użycie: <gray>/ranksystem reload | set | add | take [gracz] [ilość]</gray>"
+  usage_rank_admin: "%prefix%<yellow>Użycie: <gray>/rank set|add|take [gracz] [ilość]</gray>"
+  reset_usage: "%prefix%<yellow>Użycie: <gray>/reset [gracz]</gray>"
+  reload: "%prefix%<green>RankPlugin przeładowany."
+  player_not_found: "%prefix%<red>Nie znaleziono gracza."
+  invalid_number: "%prefix%<red>'%input%' nie jest prawidłową liczbą."
+  players_only: "%prefix%<red>Tej komendy może użyć tylko gracz."
+  no_permission: "%prefix%<red>Nie masz uprawnień do użycia tej komendy."
+  db_error: "%prefix%<red>Wystąpił błąd bazy danych. Skontaktuj się z administratorem."
+
+  # Zarządzanie sezonem (/ranksystem season ...)
+  season_disabled: "%prefix%<red>Sezony są wyłączone w konfiguracji."
+  # %season%
+  season_info: "%prefix%<green>Bieżący sezon: <yellow>%season%</yellow>."
+  season_reset_confirm: "%prefix%<yellow>To zarchiwizuje i zresetuje WSZYSTKIE punkty. Wpisz <gray>/ranksystem season reset confirm</gray>, aby kontynuować."
+  season_busy: "%prefix%<red>Reset sezonu już trwa."
+  # %season%
+  season_reset_done: "%prefix%<green>Reset sezonu zakończony — trwa teraz sezon <yellow>%season%</yellow>."
